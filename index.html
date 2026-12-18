@@ -1,0 +1,785 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JHI Online School | Intelligent Learning</title>
+<style>
+:root{--navy:#123b70;--blue:#1976d2;--gold:#ffb703;--ink:#172033;--muted:#64748b;--bg:#f4f7fb;--line:#e5eaf1}
+*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
+body{background:var(--bg);color:var(--ink);line-height:1.6}
+header{background:var(--navy);color:#fff;padding:15px;position:sticky;top:0;z-index:20;box-shadow:0 2px 12px #0002}
+.header{max-width:1150px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo{font-size:20px;font-weight:bold}
+nav{display:flex;gap:15px;flex-wrap:wrap}
+nav a{color:#fff;text-decoration:none;font-size:14px}
+.container{width:92%;max-width:1150px;margin:auto}
+.hero{background:linear-gradient(135deg,#123b70,#1976d2);color:#fff;padding:55px 18px;text-align:center}
+.hero h1{font-size:38px;margin-bottom:10px}
+.hero p{max-width:760px;margin:0 auto 18px}
+.btn{display:inline-block;padding:11px 17px;border:0;border-radius:8px;background:var(--gold);color:#111;font-weight:bold;cursor:pointer;text-decoration:none;margin:4px}
+.btn.blue{background:var(--blue);color:#fff}
+.btn.light{background:#fff;color:var(--navy)}
+.btn.small{padding:8px 12px;font-size:13px}
+section{padding:35px 0}
+.section-title{text-align:center;margin-bottom:23px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.card,.panel{background:#fff;padding:20px;border-radius:13px;box-shadow:0 3px 12px #0000000c}
+.card h3,.panel h3{color:var(--navy);margin-bottom:7px}
+.level-card{cursor:pointer;border:2px solid transparent;transition:.2s}
+.level-card:hover{border-color:var(--blue);transform:translateY(-2px)}
+.hidden{display:none!important}
+.form-box{background:#fff;padding:22px;border-radius:12px;box-shadow:0 3px 12px #0000000c}
+input[type=text],select{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:8px;margin:7px 0 15px;background:#fff}
+.subject-check{display:flex;gap:10px;padding:8px;border-bottom:1px solid var(--line)}
+.notice{background:#fff5d9;border-left:5px solid var(--gold);padding:13px;border-radius:7px;margin:14px 0}
+.info{background:#eaf3ff;border-left:5px solid var(--blue);padding:13px;border-radius:7px;margin:14px 0}
+.success{background:#e2f5eb;border-left:5px solid #198754;padding:13px;border-radius:7px;margin:14px 0}
+.badge{display:inline-block;padding:4px 9px;border-radius:30px;background:#e7f0ff;color:var(--navy);font-size:12px;font-weight:bold;margin:3px 3px 7px 0}
+.progress{background:#e2e8f0;border-radius:20px;height:14px;overflow:hidden;margin:10px 0}
+.progress-bar{height:100%;width:0;background:var(--blue);transition:.3s}
+.subject-card{display:flex;flex-direction:column;gap:8px}
+.topic-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:12px;margin-top:16px}
+.topic-btn{width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px;cursor:pointer;color:var(--ink);font-size:15px}
+.topic-btn:hover{border-color:var(--blue);background:#f5f9ff}
+.topic-number{display:inline-grid;place-items:center;width:27px;height:27px;border-radius:50%;background:#e7f0ff;color:var(--navy);font-weight:bold;margin-right:8px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
+.tab{border:1px solid var(--line);background:#fff;padding:10px 15px;border-radius:8px;cursor:pointer;font-weight:bold}
+.tab.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+.material-panel{background:#fff;border-radius:12px;padding:18px;min-height:180px}
+.material-panel h3{color:var(--navy);margin-bottom:10px}
+.source{display:block;padding:10px 0;border-bottom:1px solid var(--line);color:#075db5;overflow-wrap:anywhere}
+.image-results{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.image-results img{width:100%;height:145px;object-fit:cover;border-radius:9px;background:#edf2f7}
+.image-card{background:#f8fafc;padding:8px;border-radius:9px;font-size:12px}
+.video-box{background:#172033;color:#fff;padding:18px;border-radius:10px;margin:10px 0}
+.search-row{display:flex;gap:8px;flex-wrap:wrap}
+.search-row input{flex:1;min-width:180px}
+.small-muted{font-size:13px;color:var(--muted)}
+footer{background:#10243d;color:#fff;text-align:center;padding:28px 15px;margin-top:25px}
+@media(max-width:650px){
+.hero h1{font-size:29px}
+nav{display:none}
+.header{justify-content:center}
+.card,.panel{padding:16px}
+}
+@media print{
+header,footer,.no-print,.tabs,.btn{display:none!important}
+body{background:#fff}
+.material-panel{box-shadow:none}
+}
+</style>
+</head>
+<body>
+
+<header>
+<div class="header">
+<div class="logo">🎓 JHI Online School</div>
+<nav>
+<a href="#home">Home</a>
+<a href="#programmes">Programmes</a>
+<a href="#subjects">Subjects</a>
+<a href="#premium">Premium</a>
+</nav>
+</div>
+</header>
+
+<main id="home">
+
+<section class="hero">
+<div class="container">
+<h1>JHI Online School</h1>
+<p>Intelligent learning for Malawi's JCE and MSCE students. Explore syllabus topics, research notes, discover educational images and find lesson videos.</p>
+<a href="#programmes" class="btn">Start Learning</a>
+<a href="#premium" class="btn light">Premium K10,000/month</a>
+</div>
+</section>
+
+<section id="programmes">
+<div class="container">
+<div class="section-title">
+<h2>Choose Your Programme</h2>
+<p>Select the examination programme you are preparing for.</p>
+</div>
+<div class="grid">
+<div class="card level-card" onclick="chooseLevel('JCE')">
+<h3>📘 JCE Programme</h3>
+<p>Junior Certificate of Education preparation.</p>
+<button class="btn">Choose JCE</button>
+</div>
+<div class="card level-card" onclick="chooseLevel('MSCE')">
+<h3>📚 MSCE Programme</h3>
+<p>Malawi School Certificate of Education preparation.</p>
+<button class="btn">Choose MSCE</button>
+</div>
+</div>
+</div>
+</section>
+
+<section id="enrolment" class="hidden">
+<div class="container">
+<div class="section-title">
+<h2>Student Enrolment</h2>
+<p id="selectedLevelText"></p>
+</div>
+<div class="form-box">
+<label><strong>Student Name</strong></label>
+<input id="studentName" type="text" placeholder="Enter your name">
+
+<label><strong>Select Form</strong></label>
+<select id="studentForm">
+<option value="">Choose Form</option>
+<option>Form 1</option>
+<option>Form 2</option>
+<option>Form 3</option>
+<option>Form 4</option>
+</select>
+
+<h3>Select Your Subjects</h3>
+<p>Choose at least four subjects for your study programme.</p>
+<div id="subjectList"></div>
+
+<div class="notice">
+<strong>Study programme:</strong> At least six months, with daily learning, assignments, topic tests and monthly examinations.
+</div>
+
+<button class="btn" onclick="enrolStudent()">Continue to Dashboard</button>
+</div>
+</div>
+</section>
+
+<section id="dashboard" class="hidden">
+<div class="container">
+<div class="section-title">
+<h2>🎓 Student Dashboard</h2>
+<p id="welcome"></p>
+</div>
+
+<div class="success">
+<strong>Your learning workspace</strong><br>
+Choose a subject, open a syllabus topic and study using notes, images and videos.
+</div>
+
+<div class="card">
+<h3>Overall Progress</h3>
+<div class="progress">
+<div class="progress-bar" id="progressBar"></div>
+</div>
+<p id="progressText">0% completed</p>
+<button class="btn" onclick="increaseProgress()">Record completed lesson</button>
+</div>
+
+<section>
+<h2>📅 Today's Study Plan</h2>
+<p>Suggested subjects for today's study.</p>
+<div id="dailyPlan" class="grid"></div>
+</section>
+
+<section>
+<h2>📚 My Course Catalogue</h2>
+<div id="courseCatalogue" class="grid"></div>
+</section>
+
+<section>
+<div class="card">
+<h3>📝 Monthly Examination</h3>
+<p>Monthly examinations will cover topics studied during the month.</p>
+<button class="btn" onclick="startExam()">Open Monthly Exam</button>
+</div>
+</section>
+</div>
+</section>
+
+<section id="learning" class="hidden">
+<div class="container">
+
+<button class="btn light no-print" onclick="backToDashboard()">← Back to courses</button>
+
+<div class="section-title">
+<span class="badge" id="learningMeta"></span>
+<h2 id="learningTitle">Topic learning centre</h2>
+<p>Research-based learning materials</p>
+</div>
+
+<div class="notice">
+<strong>Curriculum status:</strong> The Mathematics topic list currently uses the MIE 2013 syllabus as a historical starting reference. It must be checked against the latest approved Malawi curriculum before being labelled current. Other subjects will be populated after their syllabuses are verified.
+</div>
+
+<div class="tabs no-print">
+<button class="tab active" onclick="showTab('notes',this)">📘 Notes</button>
+<button class="tab" onclick="showTab('images',this)">🖼️ Images</button>
+<button class="tab" onclick="showTab('videos',this)">▶ Videos</button>
+</div>
+
+<div id="notesPanel" class="material-panel">
+<h3>Research notes</h3>
+<p id="notesStatus">Preparing research...</p>
+<div id="notesContent"></div>
+<div class="no-print">
+<button class="btn" onclick="downloadNotes()">🖨️ Print / Save notes as PDF</button>
+<button class="btn blue" onclick="searchWeb()">Search more sources</button>
+</div>
+</div>
+
+<div id="imagesPanel" class="material-panel hidden">
+<h3>Educational images and diagrams</h3>
+<p class="small-muted">Images are discovered from Wikimedia Commons. Check the licence and attribution before reusing them.</p>
+<div id="imageResults" class="image-results"></div>
+<a id="moreImages" class="source" target="_blank" rel="noopener">Find more images</a>
+</div>
+
+<div id="videosPanel" class="material-panel hidden">
+<h3>Educational videos</h3>
+<div class="video-box">🎬 Search for lessons related to this topic on YouTube and other learning platforms.</div>
+<a id="youtubeLink" class="btn" target="_blank" rel="noopener">▶ Search YouTube lessons</a>
+<a id="googleVideoLink" class="btn blue" target="_blank" rel="noopener">Search videos on the web</a>
+<p class="small-muted">Video search opens current results. Embedding and AI-generated teacher videos will be added in a later integration.</p>
+</div>
+
+</div>
+</section>
+
+<section id="subjects">
+<div class="container">
+<div class="section-title">
+<h2>📚 JHI Subject Catalogue</h2>
+<p>14 learning areas available for enrolment.</p>
+</div>
+<div class="grid" id="publicSubjects"></div>
+</div>
+</section>
+
+<section id="premium">
+<div class="container">
+<div class="section-title">
+<h2>⭐ JHI Premium</h2>
+<p>One monthly subscription for the full learning programme.</p>
+</div>
+
+<div class="card" style="text-align:center;max-width:600px;margin:auto">
+<h3>Premium Student</h3>
+<div style="font-size:32px;font-weight:bold;color:#123b70">K10,000</div>
+<p>per month</p>
+<br>
+<p>✅ All selected subjects</p>
+<p>✅ Research-based notes</p>
+<p>✅ Educational images and diagrams</p>
+<p>✅ Video lesson discovery</p>
+<p>✅ Downloadable notes</p>
+<p>✅ Exercises and examination preparation</p>
+<br>
+<button class="btn" onclick="subscribe()">Subscribe for K10,000/month</button>
+<p id="paymentMessage"></p>
+</div>
+</div>
+</section>
+
+</main>
+
+<footer>
+<p><strong>JHI Online School</strong></p>
+<p>JCE & MSCE Online Learning Platform</p>
+<p>© 2026 JHI Online School. All rights reserved.</p>
+</footer>
+
+<script>
+
+const subjects=[
+"Mathematics","Additional Mathematics","English","Chichewa",
+"Physics","Chemistry","Biology","Agriculture","Life Skills",
+"Social Studies","Geography","Bible Knowledge","French","Business Studies"
+];
+
+/* Historical reference: MIE Mathematics syllabuses, 2013.
+   These headings must be checked against the latest approved syllabus. */
+const mathsTopics={
+"Form 1":[
+"Number systems","Algebraic expressions","Simple algebraic fractions",
+"Approximations and estimations","HCF and LCM","Factorisation",
+"Commercial arithmetic","Linear equations","Number patterns","Sets",
+"Transformations","Lines and angles","Triangles and polygons",
+"Geometric constructions","Coordinate geometry","Inequalities",
+"Distance-time graphs","Statistics"
+],
+"Form 2":[
+"Number patterns","Algebraic expressions","Linear simultaneous equations",
+"Proportion","Mixtures","Indices","Standard form","Logarithms",
+"Quadratic equations","Sets","Transformations","Pythagoras' theorem",
+"Congruent triangles","Quadrilaterals","Similar triangles","Mensuration",
+"Geometric constructions","Graphs of simultaneous equations",
+"Coordinate geometry","Variations","Inequalities","Probability"
+],
+"Form 3":[
+"Quadratic equations","Irrational numbers","Algebraic fractions",
+"Subject of formulae","Exponential and logarithmic equations",
+"Logarithms","Vectors","Circle geometry: chord properties",
+"Circle geometry: angle properties","Trigonometry","Similarity",
+"Mapping and functions","Statistics"
+],
+"Form 4":[
+"Matrices","Simultaneous linear and quadratic equations","Progressions",
+"Polynomials","Transformations","Tangents to circles","Trigonometry",
+"Mensuration","Travel graphs","Linear programming","Cubic graphs","Statistics"
+]
+};
+
+let selectedLevel="";
+let selectedSubjects=[];
+let studentForm="";
+let studentName="";
+let progress=0;
+let currentTopic="";
+let currentSubject="";
+let researchText="";
+let researchSources=[];
+
+function chooseLevel(level){
+ selectedLevel=level;
+ document.getElementById("enrolment").classList.remove("hidden");
+ document.getElementById("selectedLevelText").textContent=
+ "You selected the "+level+" programme.";
+
+ const list=document.getElementById("subjectList");
+ list.innerHTML="";
+
+ subjects.forEach((s,i)=>{
+  list.innerHTML+=`
+  <label class="subject-check">
+  <input type="checkbox" id="subject${i}" value="${s}">
+  <span>${s}</span>
+  </label>`;
+ });
+
+ document.getElementById("enrolment").scrollIntoView({behavior:"smooth"});
+}
+
+function enrolStudent(){
+ const name=document.getElementById("studentName").value.trim();
+ const form=document.getElementById("studentForm").value;
+
+ if(!name){alert("Please enter your name.");return}
+ if(!form){alert("Please select your form.");return}
+
+ const chosen=subjects.filter((s,i)=>
+  document.getElementById("subject"+i).checked
+ );
+
+ if(chosen.length<4){
+  alert("Please select at least 4 subjects.");
+  return;
+ }
+
+ studentName=name;
+ studentForm=form;
+ selectedSubjects=chosen;
+
+ saveStudent();
+ showDashboard();
+}
+
+function saveStudent(){
+ localStorage.setItem("jhiName",studentName);
+ localStorage.setItem("jhiLevel",selectedLevel);
+ localStorage.setItem("jhiForm",studentForm);
+ localStorage.setItem("jhiSubjects",JSON.stringify(selectedSubjects));
+}
+
+function showDashboard(){
+ document.getElementById("enrolment").classList.add("hidden");
+ document.getElementById("learning").classList.add("hidden");
+ document.getElementById("dashboard").classList.remove("hidden");
+
+ document.getElementById("welcome").textContent=
+ "Welcome, "+studentName+" | "+selectedLevel+" | "+studentForm;
+
+ buildDailyPlan();
+ buildCatalogue();
+
+ document.getElementById("dashboard").scrollIntoView({behavior:"smooth"});
+}
+
+function buildDailyPlan(){
+ const el=document.getElementById("dailyPlan");
+ el.innerHTML="";
+
+ selectedSubjects.slice(0,4).forEach((s,i)=>{
+  el.innerHTML+=`
+  <div class="card">
+   <span class="badge">Study session ${i+1}</span>
+   <h3>${escapeHTML(s)}</h3>
+   <p>Choose a topic from your course catalogue to begin.</p>
+   <button class="btn small" onclick="openCourse('${safeJS(s)}')">
+   Open subject</button>
+  </div>`;
+ });
+}
+
+function buildCatalogue(){
+ const el=document.getElementById("courseCatalogue");
+ el.innerHTML="";
+
+ selectedSubjects.forEach(s=>{
+  el.innerHTML+=`
+  <div class="card subject-card">
+   <span class="badge">${escapeHTML(selectedLevel)}</span>
+   <h3>${escapeHTML(s)}</h3>
+   <p>Explore the syllabus topics and open a topic to research notes, images and videos.</p>
+   <button class="btn" onclick="openCourse('${safeJS(s)}')">
+   Open course →</button>
+  </div>`;
+ });
+}
+
+function openCourse(subject){
+ currentSubject=subject;
+
+ document.getElementById("dashboard").classList.add("hidden");
+ document.getElementById("learning").classList.remove("hidden");
+
+ document.getElementById("learningTitle").textContent=
+ subject+" — "+studentForm;
+
+ document.getElementById("learningMeta").textContent=
+ selectedLevel+" • "+studentForm+" • "+subject;
+
+ const topicArea=document.getElementById("learning");
+ let old=document.getElementById("topicBrowser");
+ if(old)old.remove();
+
+ const box=document.createElement("div");
+ box.id="topicBrowser";
+ box.className="panel";
+
+ let topics=(subject==="Mathematics" && mathsTopics[studentForm])
+ ?mathsTopics[studentForm]:[];
+
+ let inner=`<h3>📚 Syllabus topics</h3>`;
+
+ if(topics.length){
+  inner+=`
+  <p class="small-muted">
+  Historical MIE 2013 topic headings — verify against the latest approved syllabus.
+  </p>
+  <div class="topic-list">`;
+
+  topics.forEach((t,i)=>{
+   inner+=`
+   <button class="topic-btn" onclick="openTopic('${safeJS(t)}')">
+   <span class="topic-number">${i+1}</span>
+   ${escapeHTML(t)}
+   <span style="float:right">›</span>
+   </button>`;
+  });
+
+  inner+="</div>";
+ }else{
+  inner+=`
+  <div class="notice">
+  The verified topic list for ${escapeHTML(subject)} ${escapeHTML(studentForm)}
+  has not yet been added. We will not invent syllabus topics.
+  You can research a topic below while we collect and verify the official syllabus.
+  </div>`;
+ }
+
+ inner+=`
+ <h3 style="margin-top:20px">Research a topic</h3>
+ <p class="small-muted">
+ Enter a topic from your teacher's syllabus to find notes, images and videos.
+ </p>
+ <div class="search-row">
+ <input id="manualTopic" type="text" placeholder="Type the exact syllabus topic">
+ <button class="btn" onclick="openManualTopic()">Research topic</button>
+ </div>`;
+
+ box.innerHTML=inner;
+ topicArea.insertBefore(box,topicArea.querySelector(".tabs"));
+ topicArea.scrollIntoView({behavior:"smooth"});
+}
+
+function openManualTopic(){
+ const t=document.getElementById("manualTopic").value.trim();
+ if(!t){alert("Enter a topic first.");return}
+ openTopic(t);
+}
+
+function openTopic(topic){
+ currentTopic=topic;
+
+ document.getElementById("learningTitle").textContent=topic;
+ document.getElementById("notesStatus").textContent="Searching educational sources...";
+ document.getElementById("notesContent").innerHTML="";
+ document.getElementById("imageResults").innerHTML="Searching for images...";
+
+ const q=encodeURIComponent(topic+" "+currentSubject+" "+studentForm+" Malawi");
+
+ document.getElementById("youtubeLink").href=
+ "https://www.youtube.com/results?search_query="+q;
+
+ document.getElementById("googleVideoLink").href=
+ "https://www.google.com/search?tbm=vid&q="+q;
+
+ document.getElementById("moreImages").href=
+ "https://commons.wikimedia.org/w/index.php?search="+q+
+ "&title=Special:MediaSearch&type=image";
+
+ document.querySelectorAll(".tab").forEach((b,i)=>
+  b.classList.toggle("active",i===0)
+ );
+
+ document.getElementById("notesPanel").classList.remove("hidden");
+ document.getElementById("imagesPanel").classList.add("hidden");
+ document.getElementById("videosPanel").classList.add("hidden");
+
+ researchTopic(topic);
+ loadImages(topic);
+}
+
+async function researchTopic(topic){
+ const query=topic+" "+currentSubject;
+ const status=document.getElementById("notesStatus");
+ const content=document.getElementById("notesContent");
+
+ try{
+  const title=encodeURIComponent(topic.replace(/\s+/g,"_"));
+
+  const response=await fetch(
+   "https://en.wikipedia.org/api/rest_v1/page/summary/"+title,
+   {headers:{"accept":"application/json"}}
+  );
+
+  if(!response.ok)throw new Error("No exact Wikipedia article");
+
+  const data=await response.json();
+
+  if(!data.extract)throw new Error("No article summary available");
+
+  researchText=data.extract;
+
+  researchSources=[{
+   title:data.title||topic,
+   url:data.content_urls?.desktop?.page||
+   "https://en.wikipedia.org/wiki/"+title
+  }];
+
+  status.textContent=
+  "Research result found. This is an introductory extract, not a complete syllabus lesson.";
+
+  content.innerHTML=`
+  <h3>1. Introduction</h3>
+  <p>${escapeHTML(data.extract)}</p>
+
+  <div class="info">
+  <strong>Study guidance:</strong>
+  Use this as a starting explanation. Check the definitions, worked examples
+  and depth required by your teacher and official syllabus.
+  </div>
+
+  <h3>2. Further research</h3>
+  <p>Use the source links below to expand the topic and compare explanations.</p>
+
+  <h3>3. Key learning task</h3>
+  <p>Write down the important terms, explain the main idea in your own words,
+  and solve practice questions from your class textbook.</p>
+
+  <h3>Research sources</h3>
+
+  <a class="source" href="${safeURL(researchSources[0].url)}"
+  target="_blank" rel="noopener">
+  ${escapeHTML(researchSources[0].title)} — Wikipedia
+  </a>
+
+  <a class="source"
+  href="https://www.google.com/search?q=${encodeURIComponent(query+" explanation notes")}"
+  target="_blank" rel="noopener">
+  Search more educational explanations
+  </a>
+
+  <a class="source" href="https://mie.edu.mw/downloads/"
+  target="_blank" rel="noopener">
+  Malawi Institute of Education — official curriculum downloads
+  </a>`;
+ }catch(err){
+  researchText="";
+  researchSources=[];
+
+  status.textContent=
+  "No exact article was found automatically. Use the research links below to explore the topic.";
+
+  content.innerHTML=`
+  <div class="notice">
+  The automatic article lookup did not find an exact match.
+  This does not mean the topic has no learning resources.
+  </div>
+
+  <h3>Search educational explanations</h3>
+
+  <a class="source" target="_blank" rel="noopener"
+  href="https://www.google.com/search?q=${encodeURIComponent(query+" notes explanation")}">
+  Google: ${escapeHTML(query)} notes and explanations
+  </a>
+
+  <a class="source" target="_blank" rel="noopener"
+  href="https://en.wikipedia.org/w/index.php?search=${encodeURIComponent(topic)}">
+  Search Wikipedia
+  </a>
+
+  <a class="source" target="_blank" rel="noopener"
+  href="https://mie.edu.mw/downloads/">
+  Check official Malawi curriculum resources
+  </a>`;
+ }
+}
+
+async function loadImages(topic){
+ const target=document.getElementById("imageResults");
+
+ try{
+  const url=
+  "https://commons.wikimedia.org/w/api.php?action=query"+
+  "&generator=search"+
+  "&gsrsearch="+encodeURIComponent(topic+" "+currentSubject)+
+  "&gsrnamespace=6"+
+  "&gsrlimit=8"+
+  "&prop=imageinfo"+
+  "&iiprop=url%7Cextmetadata"+
+  "&iiurlwidth=500"+
+  "&format=json&origin=*";
+
+  const res=await fetch(url);
+  if(!res.ok)throw new Error("Image search unavailable");
+
+  const data=await res.json();
+  const pages=Object.values(data.query?.pages||{});
+
+  if(!pages.length)throw new Error("No images found");
+
+  target.innerHTML=pages.map(p=>{
+   const info=p.imageinfo?.[0];
+   if(!info)return"";
+
+   const img=info.thumburl||info.url;
+   const page=info.descriptionurl||"#";
+
+   return `
+   <div class="image-card">
+   <a href="${safeURL(page)}" target="_blank" rel="noopener">
+   <img src="${safeURL(img)}" alt="${escapeHTML(p.title)}" loading="lazy">
+   </a>
+   <p>${escapeHTML(p.title.replace("File:",""))}</p>
+   <a href="${safeURL(page)}" target="_blank" rel="noopener">
+   View source / licence
+   </a>
+   </div>`;
+  }).join("");
+
+ }catch(e){
+  target.innerHTML=`
+  <p>Image search could not load right now.
+  <a target="_blank" rel="noopener"
+  href="https://commons.wikimedia.org/w/index.php?search=${encodeURIComponent(topic)}&title=Special:MediaSearch&type=image">
+  Search Wikimedia Commons manually</a>.</p>`;
+ }
+}
+
+function showTab(which,button){
+ document.querySelectorAll(".tab").forEach(b=>
+  b.classList.remove("active")
+ );
+
+ button.classList.add("active");
+
+ ["notes","images","videos"].forEach(t=>
+  document.getElementById(t+"Panel").classList.toggle("hidden",t!==which)
+ );
+}
+
+function downloadNotes(){
+ window.print();
+}
+
+function searchWeb(){
+ window.open(
+  "https://www.google.com/search?q="+
+  encodeURIComponent(currentTopic+" "+currentSubject+" "+studentForm+" learning notes"),
+  "_blank",
+  "noopener"
+ );
+}
+
+function backToDashboard(){
+ document.getElementById("learning").classList.add("hidden");
+ document.getElementById("dashboard").classList.remove("hidden");
+ document.getElementById("dashboard").scrollIntoView({behavior:"smooth"});
+}
+
+function increaseProgress(){
+ progress=Math.min(100,progress+10);
+ document.getElementById("progressBar").style.width=progress+"%";
+ document.getElementById("progressText").textContent=progress+"% completed";
+}
+
+function startExam(){
+ alert("The monthly examination feature will be developed after the syllabus and lesson database are completed.");
+}
+
+function subscribe(){
+ document.getElementById("paymentMessage").innerHTML=`
+ <div class="notice">
+ <strong>Premium subscription selected.</strong><br>
+ Payment integration is not connected yet.<br>
+ Price: K10,000 per month.
+ </div>`;
+}
+
+function escapeHTML(s){
+ return String(s).replace(/[&<>"']/g,c=>({
+  "&":"&amp;",
+  "<":"&lt;",
+  ">":"&gt;",
+  '"':"&quot;",
+  "'":"&#39;"
+ }[c]));
+}
+
+function safeJS(s){
+ return String(s).replace(/\\/g,"\\\\").replace(/'/g,"\\'");
+}
+
+function safeURL(url){
+ try{
+  const u=new URL(url);
+  return ["https:","http:"].includes(u.protocol)?u.href:"#";
+ }catch(e){
+  return "#";
+ }
+}
+
+function loadPublicSubjects(){
+ document.getElementById("publicSubjects").innerHTML=
+ subjects.map(s=>`
+ <div class="card">
+ <h3>${escapeHTML(s)}</h3>
+ <p>JCE and MSCE learning area.</p>
+ </div>`).join("");
+}
+
+window.addEventListener("load",()=>{
+ loadPublicSubjects();
+
+ const n=localStorage.getItem("jhiName");
+ const l=localStorage.getItem("jhiLevel");
+ const f=localStorage.getItem("jhiForm");
+ const ss=localStorage.getItem("jhiSubjects");
+
+ if(n&&l&&f&&ss){
+  studentName=n;
+  selectedLevel=l;
+  studentForm=f;
+  selectedSubjects=JSON.parse(ss);
+  showDashboard();
+ }
+});
+</script>
+</body>
+</html>
