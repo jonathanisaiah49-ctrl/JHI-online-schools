@@ -4,164 +4,192 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>JHI Online School | JCE & MSCE</title>
+<title>JHI AI Video Teacher</title>
 
 <style>
-*{box-sizing:border-box}
-body{
- margin:0;
- font-family:Arial,sans-serif;
- background:#080d19;
- color:#eef5ff;
+:root {
+  --bg: #080d19;
+  --panel: #111a2c;
+  --cyan: #63c9ff;
+  --blue: #087bd0;
+  --text: #eaf4ff;
+  --muted: #9eafc6;
 }
-header{
- padding:20px;
- background:linear-gradient(120deg,#102a55,#14204b,#25104c);
- border-bottom:1px solid #263957;
+
+* {
+  box-sizing: border-box;
 }
-.brand{font-size:23px;font-weight:bold;color:#70ceff}
-.subbrand{font-size:12px;color:#b9c9df;margin-top:6px}
-main{max-width:1100px;margin:auto;padding:20px}
-.welcome{
- padding:22px;
- border-radius:16px;
- background:linear-gradient(120deg,#102a55,#18234b);
- margin-bottom:22px;
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Arial, sans-serif;
 }
-h1{font-size:25px;margin:0 0 8px}
-h2{font-size:20px;color:#70ceff;margin:25px 0 12px}
-h3{color:#70ceff}
-p{line-height:1.6;color:#c6d3e5}
-.panel{
- background:#111a2c;
- border:1px solid #243550;
- border-radius:14px;
- padding:17px;
- margin:15px 0;
+
+header {
+  padding: 18px;
+  text-align: center;
+  background: linear-gradient(120deg,#102a55,#14204b,#25104c);
+  border-bottom: 1px solid #24466e;
 }
-.selectors{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-select{
- width:100%;
- padding:14px;
- background:#0b1425;
- color:white;
- border:1px solid #355174;
- border-radius:9px;
- font-size:15px;
+
+header h1 {
+  margin: 0;
+  color: var(--cyan);
+  font-size: 24px;
 }
-.grid{
- display:grid;
- grid-template-columns:repeat(auto-fit,minmax(145px,1fr));
- gap:12px;
+
+header p {
+  margin: 8px 0 0;
+  color: #c6d8ee;
+  font-size: 13px;
 }
-.subject,.topic{
- background:#111d32;
- border:1px solid #293e5d;
- border-radius:12px;
- padding:16px;
- text-align:left;
- color:white;
- cursor:pointer;
- transition:.2s;
+
+.container {
+  width: 94%;
+  max-width: 1100px;
+  margin: 22px auto;
 }
-.subject:hover,.topic:hover{
- border-color:#55c5ff;
- background:#172b49;
- transform:translateY(-2px);
+
+.panel {
+  background: var(--panel);
+  border: 1px solid #263954;
+  border-radius: 13px;
+  padding: 16px;
+  margin-bottom: 16px;
 }
-.subject strong{display:block;color:#78d1ff;margin-bottom:7px}
-.subject small,.topic small{color:#aebed2}
-.topic{
- display:flex;
- justify-content:space-between;
- align-items:center;
- gap:8px;
+
+h2 {
+  color: var(--cyan);
+  font-size: 19px;
+  margin-top: 0;
 }
-.topic span{color:#70ceff;font-size:20px}
-.hidden{display:none!important}
-.notice{
- padding:12px;
- background:#302719;
- border:1px solid #70572a;
- border-radius:9px;
- color:#ffdda0;
- font-size:13px;
- line-height:1.5;
+
+label {
+  display: block;
+  color: var(--muted);
+  margin: 12px 0 6px;
+  font-size: 13px;
 }
-.status{
- padding:13px;
- background:#0b2138;
- border:1px solid #24517a;
- border-radius:9px;
- color:#9bdcff;
- margin:12px 0;
+
+input, select {
+  width: 100%;
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid #344966;
+  background: #0b1424;
+  color: white;
+  font-size: 15px;
 }
-.lesson h3{margin-top:23px}
-.lesson p{white-space:pre-wrap}
-.resource-grid{
- display:grid;
- grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
- gap:10px;
+
+button {
+  border: 0;
+  border-radius: 8px;
+  padding: 12px 15px;
+  background: var(--blue);
+  color: white;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  margin: 5px 3px 5px 0;
 }
-.resource{
- display:block;
- padding:14px;
- background:#17243a;
- border:1px solid #2a4567;
- border-radius:10px;
- color:#83d4ff;
- text-decoration:none;
+
+button:disabled {
+  opacity: .45;
+  cursor: not-allowed;
 }
-.resource:hover{background:#203654}
-.image-grid{
- display:grid;
- grid-template-columns:repeat(auto-fit,minmax(145px,1fr));
- gap:10px;
+
+button.secondary {
+  background: #293a55;
 }
-.image-grid img{
- width:100%;
- height:130px;
- object-fit:cover;
- border-radius:9px;
- background:#17243a;
+
+button.danger {
+  background: #a83b49;
 }
-.image-grid a{
- color:#9bdcff;
- font-size:12px;
- text-decoration:none;
+
+button:active {
+  transform: scale(.98);
 }
-.muted{font-size:12px;color:#91a5bd}
-.back{
- background:#1b3556;
- color:#bde8ff;
- border:1px solid #365b80;
- border-radius:8px;
- padding:10px 14px;
- cursor:pointer;
+
+#board {
+  width: 100%;
+  display: block;
+  background: #102b26;
+  border: 7px solid #68452d;
+  border-radius: 9px;
 }
-.footer{
- text-align:center;
- color:#8295ad;
- padding:25px;
- font-size:12px;
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 12px;
 }
-.loader{
- display:inline-block;
- width:15px;
- height:15px;
- border:2px solid #315579;
- border-top-color:#70ceff;
- border-radius:50%;
- animation:spin .8s linear infinite;
- vertical-align:middle;
- margin-right:8px;
+
+.status {
+  color: var(--cyan);
+  font-size: 13px;
+  margin-top: 12px;
+  min-height: 20px;
 }
-@keyframes spin{to{transform:rotate(360deg)}}
-@media(max-width:550px){
- main{padding:13px}
- .selectors{grid-template-columns:1fr}
- .welcome{padding:17px}
- h1{font-size:22px}
+
+.progress {
+  width: 100%;
+  height: 8px;
+  background: #293a55;
+  border-radius: 10px;
+  overflow: hidden;
+  margin-top: 12px;
+}
+
+#progressFill {
+  width: 0%;
+  height: 100%;
+  background: var(--cyan);
+  transition: width .3s;
+}
+
+.lesson-info {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.note {
+  background: #152b40;
+  border-left: 4px solid var(--cyan);
+  padding: 12px;
+  border-radius: 5px;
+  color: #cbdced;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+footer {
+  text-align: center;
+  padding: 20px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+@media(max-width:600px) {
+  header h1 {
+    font-size: 20px;
+  }
+
+  .container {
+    width: 96%;
+  }
+
+  .panel {
+    padding: 12px;
+  }
+
+  button {
+    padding: 11px;
+    font-size: 12px;
+  }
 }
 </style>
 </head>
@@ -169,777 +197,548 @@ select{
 <body>
 
 <header>
- <div class="brand">JHI ONLINE SCHOOL</div>
- <div class="subbrand">
-  JCE & MSCE • Your classroom, wherever you are
- </div>
+  <h1>JHI AI VIDEO TEACHER</h1>
+  <p>Learn through animated blackboard lessons and narration</p>
 </header>
 
-<main>
+<main class="container">
 
-<section class="welcome">
- <h1>Welcome to JHI Learning</h1>
- <p>
-  Select your examination level, form and subject.
-  Choose a topic to begin your learning journey.
- </p>
-</section>
+  <section class="panel">
+    <h2>Lesson information</h2>
 
-<section class="panel">
- <h2 style="margin-top:0">Your learning programme</h2>
+    <label>Programme</label>
+    <select id="programme">
+      <option>MSCE</option>
+      <option>JCE</option>
+    </select>
 
- <div class="selectors">
-  <select id="level">
-   <option value="MSCE">MSCE</option>
-   <option value="JCE">JCE</option>
-  </select>
+    <label>Form</label>
+    <select id="form">
+      <option>Form 3</option>
+      <option>Form 1</option>
+      <option>Form 2</option>
+      <option>Form 4</option>
+    </select>
 
-  <select id="form">
-   <option value="Form 1">Form 1</option>
-   <option value="Form 2">Form 2</option>
-   <option value="Form 3" selected>Form 3</option>
-   <option value="Form 4">Form 4</option>
-  </select>
- </div>
-</section>
+    <label>Subject</label>
+    <input id="subject" value="Physics">
 
-<section id="subjectSection">
- <h2>Choose your subject</h2>
- <div id="subjects" class="grid"></div>
-</section>
+    <label>Topic</label>
+    <input id="topic" value="Electricity">
 
-<section id="topicSection" class="hidden">
- <button class="back" id="backSubjects">
-  ← Back to subjects
- </button>
+    <label>Teacher narration voice</label>
+    <select id="voice">
+      <option value="">Default available voice</option>
+    </select>
 
- <h2 id="subjectHeading">Subject topics</h2>
+    <label>Speaking speed</label>
+    <select id="speed">
+      <option value="0.85">Slow</option>
+      <option value="0.95" selected>Normal</option>
+      <option value="1.05">Fast</option>
+    </select>
 
- <div class="notice">
-  These are starter topic suggestions, not yet verified
-  against the current official Malawi syllabus. Verified
-  MIE/MANEB syllabus topics will replace them.
- </div>
+    <div class="note">
+      This first demonstration contains a sample Physics lesson.
+      The programme, form and topic fields are lesson labels; they
+      do not yet retrieve or verify the official Malawi syllabus.
+    </div>
+  </section>
 
- <div id="topics" class="grid" style="margin-top:14px"></div>
-</section>
+  <section class="panel">
+    <h2>Classroom blackboard</h2>
 
-<section id="lessonSection" class="hidden">
+    <canvas id="board" width="1280" height="720">
+      Your browser does not support the canvas element.
+    </canvas>
 
- <button class="back" id="backTopics">
-  ← Back to topics
- </button>
+    <div class="progress">
+      <div id="progressFill"></div>
+    </div>
 
- <div class="panel">
-  <div class="muted" id="lessonPath"></div>
-  <h2 id="lessonTitle" style="margin-bottom:5px"></h2>
+    <div class="status" id="status">
+      Ready to begin your lesson.
+    </div>
 
-  <div id="researchStatus" class="status">
-   Preparing research...
-  </div>
+    <div class="controls">
+      <button id="startBtn" onclick="startLesson()">Start lesson</button>
+      <button class="secondary" onclick="pauseLesson()">Pause</button>
+      <button class="secondary" onclick="resumeLesson()">Resume</button>
+      <button class="danger" onclick="stopLesson()">Stop</button>
+      <button class="secondary" onclick="restartLesson()">Restart</button>
+    </div>
 
-  <div id="lessonContent" class="lesson"></div>
- </div>
+    <div class="controls">
+      <button onclick="startRecording()">Record video</button>
+      <button class="danger" onclick="stopRecording()">Stop recording</button>
+    </div>
 
- <div class="panel">
-  <h2 style="margin-top:0">Educational videos and resources</h2>
-  <p>
-   Explore relevant learning materials from educational
-   platforms and other sources.
-  </p>
-  <div id="resourceLinks" class="resource-grid"></div>
- </div>
+    <p class="lesson-info">
+      Video recording captures the animated blackboard.
+      Browser speech narration plays separately and is not included
+      in this first recording version.
+    </p>
+  </section>
 
- <div class="panel">
-  <h2 style="margin-top:0">Related educational images</h2>
-  <div id="images" class="image-grid"></div>
-  <p class="muted">
-   Images are retrieved from Wikimedia Commons.
-   Open the source to check licensing and attribution.
-  </p>
- </div>
-
-</section>
+  <section class="panel">
+    <h2>Lesson progress</h2>
+    <p class="lesson-info" id="sceneInfo">
+      Your lesson has not started.
+    </p>
+    <p class="lesson-info">
+      JHI AI Teacher demonstration – Physics: Electricity.
+    </p>
+  </section>
 
 </main>
 
-<footer class="footer">
- JHI Online School • Original learning resources • COMZ Multimedia
+<footer>
+  COMZ Multimedia Resources | JHI Online School
 </footer>
 
 <script>
-// ========================================
-// JHI ONLINE SCHOOL
-// SUBJECT, TOPIC AND RESEARCH ENGINE
-// ========================================
+const canvas = document.getElementById("board");
+const ctx = canvas.getContext("2d");
 
-const subjectsList = [
- "Mathematics",
- "Additional Mathematics",
- "Physics",
- "Chemistry",
- "Biology",
- "Agriculture",
- "English",
- "Chichewa",
- "Life Skills",
- "Social Studies",
- "Geography",
- "Bible Knowledge",
- "French",
- "Business Studies"
+const statusBox = document.getElementById("status");
+const progressFill = document.getElementById("progressFill");
+const sceneInfo = document.getElementById("sceneInfo");
+
+let currentScene = 0;
+let running = false;
+let paused = false;
+let lessonTimer = null;
+let utterance = null;
+let recorder = null;
+let recordedChunks = [];
+let recordingStream = null;
+let animationFrame = null;
+let sceneStartedAt = 0;
+
+const scenes = [
+{
+ title: "WELCOME TO PHYSICS",
+ subtitle: "Topic: Understanding Electricity",
+ points: [
+  "What is electricity?",
+  "Electric charges and their movement",
+  "Current, voltage and resistance",
+  "Ohm's law and simple circuits"
+ ],
+ formula: "LET'S BEGIN!",
+ narration: `Welcome to JHI Online School. Today we are studying electricity. Electricity is an important part of modern life. We use it in lighting, communication, transportation and many household appliances. In this lesson, we will understand what electricity is, how electric charges move, and how we describe electricity using current, voltage and resistance. We will also learn how to apply Ohm's law and understand a simple electric circuit. Take your time, follow the explanations and write down important points.`
+},
+{
+ title: "WHAT IS ELECTRICITY?",
+ subtitle: "Understanding electric charge",
+ points: [
+  "Matter contains tiny particles called atoms.",
+  "Atoms contain protons and electrons.",
+  "Protons have positive charge.",
+  "Electrons have negative charge."
+ ],
+ formula: "ELECTRICITY = EFFECTS OF ELECTRIC CHARGE",
+ narration: `To understand electricity, we must first understand electric charge. All ordinary matter is made of atoms. Atoms contain smaller particles, including protons and electrons. Protons have a positive electric charge, while electrons have a negative electric charge. In many electrical materials, electrons can move from one place to another. The movement of electric charge produces an electric current. Electricity is therefore associated with electric charges and the effects they produce. Remember that electric charge is a basic property of matter.`
+},
+{
+ title: "ELECTRIC CURRENT",
+ subtitle: "The flow of electric charge",
+ points: [
+  "Electric current is the rate of flow of charge.",
+  "Current is measured in amperes (A).",
+  "An ammeter measures electric current.",
+  "The symbol for current is I."
+ ],
+ formula: "I = Q / t",
+ narration: `Electric current describes how quickly electric charge flows through a conductor. The symbol used for current is the letter I. Its SI unit is the ampere, represented by the letter A. An instrument called an ammeter is used to measure current in a circuit. We can calculate current by dividing the quantity of charge flowing through a point by the time taken. In this equation, I represents current, Q represents charge measured in coulombs, and t represents time measured in seconds.`
+},
+{
+ title: "UNDERSTANDING VOLTAGE",
+ subtitle: "Electrical potential difference",
+ points: [
+  "Voltage is also called potential difference.",
+  "It is the energy transferred per unit charge.",
+  "Its unit is the volt (V).",
+  "A voltmeter measures potential difference."
+ ],
+ formula: "V = W / Q",
+ narration: `Voltage is another important electrical quantity. It is commonly called potential difference. It describes the energy transferred per unit of electric charge between two points. Voltage is measured in volts, using the symbol V. A voltmeter is used to measure the potential difference between two points in an electrical circuit. In the equation on the board, V represents voltage, W represents energy transferred in joules, and Q represents electric charge in coulombs. A voltage source, such as a battery, provides energy to charges in a circuit.`
+},
+{
+ title: "ELECTRICAL RESISTANCE",
+ subtitle: "Opposition to current",
+ points: [
+  "Resistance opposes the flow of electric current.",
+  "Its unit is the ohm (Ω).",
+  "A resistor can limit current.",
+  "The symbol for resistance is R."
+ ],
+ formula: "R = V / I",
+ narration: `Resistance describes how much a component opposes electric current. The symbol for resistance is R and its unit is the ohm, represented by the Greek letter omega. A resistor is an electrical component designed to provide resistance in a circuit. Resistance depends on properties such as the material, length and thickness of a conductor, as well as its temperature. For a given voltage, a greater resistance generally results in a smaller current. We can calculate resistance by dividing voltage by current when Ohm's law applies.`
+},
+{
+ title: "OHM'S LAW",
+ subtitle: "The relationship between voltage and current",
+ points: [
+  "For an ohmic conductor, temperature remains constant.",
+  "Current is directly proportional to voltage.",
+  "Resistance is the constant of proportionality.",
+  "This relationship is called Ohm's law."
+ ],
+ formula: "V = I × R",
+ narration: `Now let us study Ohm's law. Ohm's law states that, for a conductor under constant physical conditions such as temperature, the current through it is directly proportional to the potential difference across it. The mathematical relationship is voltage equals current multiplied by resistance. We write this as V equals I times R. This equation is very useful when solving electrical problems. If we know any two of the quantities, we can calculate the third quantity.`
+},
+{
+ title: "WORKED EXAMPLE",
+ subtitle: "Applying Ohm's law",
+ points: [
+  "A resistor has a resistance of 4 ohms.",
+  "A voltage of 12 volts is applied.",
+  "Find the current flowing through it.",
+  "Use I = V / R."
+ ],
+ formula: "I = 12 / 4 = 3 A",
+ narration: `Let us solve a practical example. Imagine a resistor with a resistance of four ohms connected to a twelve volt supply. We are asked to calculate the current. First, write down the known values. Voltage is twelve volts and resistance is four ohms. From Ohm's law, voltage equals current multiplied by resistance. Rearranging the equation gives current equals voltage divided by resistance. Therefore, current equals twelve divided by four. Our answer is three amperes. Always include the correct unit in your final answer.`
+},
+{
+ title: "SIMPLE ELECTRIC CIRCUITS",
+ subtitle: "How components are connected",
+ points: [
+  "A circuit is a complete conducting path.",
+  "A cell or battery supplies electrical energy.",
+  "A switch opens or closes the circuit.",
+  "A lamp converts electrical energy into light."
+ ],
+ formula: "BATTERY → SWITCH → LAMP → RETURN",
+ narration: `An electric circuit is a complete path through which electric current can flow. A simple circuit may contain a cell or battery, connecting wires, a switch and a lamp. The battery supplies electrical energy. The wires provide a conducting path. The switch controls whether the circuit is complete or broken. When the switch is closed and the circuit is complete, current can flow and the lamp may light. When the switch is open, the path is broken and current stops flowing in that circuit.`
+},
+{
+ title: "SERIES AND PARALLEL CIRCUITS",
+ subtitle: "Two common circuit arrangements",
+ points: [
+  "In a series circuit, components share one path.",
+  "The same current flows through each component.",
+  "In a parallel circuit, there are separate branches.",
+  "Each parallel branch provides another path."
+ ],
+ formula: "SERIES: ONE PATH | PARALLEL: MULTIPLE PATHS",
+ narration: `Electrical components can be connected in different ways. In a series circuit, components are connected along one path. The same current passes through each component. If one component breaks and interrupts the only path, the circuit stops working. In a parallel circuit, components are connected in separate branches. Current has more than one path through which it can flow. If one branch is interrupted, other complete branches can still operate. These differences are important when studying household wiring and electrical systems.`
+},
+{
+ title: "LESSON SUMMARY",
+ subtitle: "Test your understanding",
+ points: [
+  "Current is measured in amperes.",
+  "Voltage is measured in volts.",
+  "Resistance is measured in ohms.",
+  "Ohm's law: V = I × R."
+ ],
+ formula: "PRACTICE MAKES PROGRESS!",
+ narration: `Well done. We have reached the end of our introduction to electricity. Remember the three important quantities: current, voltage and resistance. Current is measured in amperes, voltage in volts and resistance in ohms. Remember Ohm's law, which states that voltage equals current multiplied by resistance for an ohmic conductor under constant conditions. Before leaving this lesson, answer the questions provided by your teacher. Review any part that you did not understand. Keep practising, because solving problems is one of the best ways to improve your understanding of Physics.`
+}
 ];
 
-// STARTER TOPICS - NOT OFFICIAL VERIFIED SYLLABUSES
-
-const topicCatalogue = {
- "Mathematics":[
-  "Numbers and numeration",
-  "Fractions, decimals and percentages",
-  "Algebra",
-  "Equations and inequalities",
-  "Geometry",
-  "Mensuration",
-  "Statistics",
-  "Probability",
-  "Graphs and functions"
- ],
- "Additional Mathematics":[
-  "Functions",
-  "Quadratic equations",
-  "Trigonometry",
-  "Differentiation",
-  "Integration",
-  "Sequences and series",
-  "Vectors",
-  "Coordinate geometry"
- ],
- "Physics":[
-  "Measurement",
-  "Motion",
-  "Force",
-  "Work, energy and power",
-  "Pressure",
-  "Heat",
-  "Waves",
-  "Light",
-  "Electricity",
-  "Magnetism"
- ],
- "Chemistry":[
-  "States of matter",
-  "Atomic structure",
-  "Elements and compounds",
-  "Chemical bonding",
-  "Chemical reactions",
-  "Acids, bases and salts",
-  "Metals and non-metals",
-  "Organic chemistry",
-  "Electrolysis"
- ],
- "Biology":[
-  "Characteristics of living organisms",
-  "Cell structure and organisation",
-  "Nutrition",
-  "Transport in organisms",
-  "Respiration",
-  "Reproduction",
-  "Genetics",
-  "Ecology",
-  "Health and diseases"
- ],
- "Agriculture":[
-  "Introduction to agriculture",
-  "Soil science",
-  "Crop production",
-  "Livestock production",
-  "Farm tools and equipment",
-  "Agricultural economics",
-  "Farm management",
-  "Pest and disease control"
- ],
- "English":[
-  "Grammar",
-  "Parts of speech",
-  "Sentence construction",
-  "Comprehension",
-  "Summary writing",
-  "Essay writing",
-  "Vocabulary",
-  "Oral communication"
- ],
- "Chichewa":[
-  "Chiyankhulo ndi galamala",
-  "Mitundu ya mawu",
-  "Kapangidwe ka ziganizo",
-  "Kuwerenga ndi kumvetsa",
-  "Kulemba nkhani",
-  "Kumvetsera ndi kulankhula",
-  "Miyambi ndi zining'a"
- ],
- "Life Skills":[
-  "Personal development",
-  "Communication skills",
-  "Decision making",
-  "Problem solving",
-  "Relationships",
-  "Health and wellbeing",
-  "Leadership",
-  "Responsible behaviour"
- ],
- "Social Studies":[
-  "Family and society",
-  "Culture and identity",
-  "Population",
-  "Government and citizenship",
-  "Human rights",
-  "Economic activities",
-  "Environmental issues"
- ],
- "Geography":[
-  "The solar system",
-  "Maps and map reading",
-  "Weather and climate",
-  "Rocks and soils",
-  "Landforms",
-  "Population geography",
-  "Agriculture and industry",
-  "Environmental management"
- ],
- "Bible Knowledge":[
-  "The Old Testament",
-  "The New Testament",
-  "The life and teachings of Jesus",
-  "The early church",
-  "Christian beliefs",
-  "Biblical leadership",
-  "Christian living"
- ],
- "French":[
-  "Greetings and introductions",
-  "French pronunciation",
-  "Numbers and dates",
-  "Articles and nouns",
-  "Present tense",
-  "Sentence construction",
-  "Everyday conversations",
-  "Reading comprehension"
- ],
- "Business Studies":[
-  "Introduction to business",
-  "Forms of business ownership",
-  "Entrepreneurship",
-  "Marketing",
-  "Business finance",
-  "Bookkeeping",
-  "Business communication",
-  "Production and distribution"
- ]
-};
-
-// ELEMENTS
-
-const levelSelect = document.getElementById("level");
-const formSelect = document.getElementById("form");
-
-const subjectSection = document.getElementById("subjectSection");
-const topicSection = document.getElementById("topicSection");
-const lessonSection = document.getElementById("lessonSection");
-
-const subjectsContainer = document.getElementById("subjects");
-const topicsContainer = document.getElementById("topics");
-
-const subjectHeading = document.getElementById("subjectHeading");
-const lessonTitle = document.getElementById("lessonTitle");
-const lessonPath = document.getElementById("lessonPath");
-
-const researchStatus = document.getElementById("researchStatus");
-const lessonContent = document.getElementById("lessonContent");
-const resourceLinks = document.getElementById("resourceLinks");
-const imagesContainer = document.getElementById("images");
-
-let selectedSubject = "";
-let selectedTopic = "";
-let currentResearchId = 0;
-
-// SUBJECT ICONS
-
-function getSubjectIcon(subject) {
- const icons = {
-  "Mathematics":"📐",
-  "Additional Mathematics":"📊",
-  "Physics":"⚛️",
-  "Chemistry":"🧪",
-  "Biology":"🧬",
-  "Agriculture":"🌱",
-  "English":"📖",
-  "Chichewa":"✍️",
-  "Life Skills":"🤝",
-  "Social Studies":"🌍",
-  "Geography":"🗺️",
-  "Bible Knowledge":"📜",
-  "French":"🇫🇷",
-  "Business Studies":"💼"
- };
-
- return icons[subject] || "📚";
-}
-
-// DISPLAY SUBJECTS
-
-function displaySubjects() {
- subjectsContainer.innerHTML = "";
-
- subjectsList.forEach(subject => {
-  const card = document.createElement("button");
-  card.className = "subject";
-
-  const title = document.createElement("strong");
-  title.textContent = getSubjectIcon(subject) + " " + subject;
-
-  const description = document.createElement("small");
-  description.textContent = "Open subject topics →";
-
-  card.appendChild(title);
-  card.appendChild(description);
-
-  card.addEventListener("click", () => {
-   selectedSubject = subject;
-   displayTopics();
-  });
-
-  subjectsContainer.appendChild(card);
- });
-}
-
-// DISPLAY TOPICS
-
-function displayTopics() {
- subjectSection.classList.add("hidden");
- lessonSection.classList.add("hidden");
- topicSection.classList.remove("hidden");
-
- subjectHeading.textContent =
-  selectedSubject + " — " +
-  levelSelect.value + " " +
-  formSelect.value;
-
- topicsContainer.innerHTML = "";
-
- const topics = topicCatalogue[selectedSubject] || [];
-
- topics.forEach(topic => {
-  const button = document.createElement("button");
-  button.className = "topic";
-
-  const name = document.createElement("span");
-  name.textContent = topic;
-
-  const arrow = document.createElement("span");
-  arrow.textContent = "›";
-
-  button.appendChild(name);
-  button.appendChild(arrow);
-
-  button.addEventListener("click", () => {
-   selectedTopic = topic;
-   startResearch();
-  });
-
-  topicsContainer.appendChild(button);
- });
-}
-
-// NAVIGATION
-
-document.getElementById("backSubjects")
- .addEventListener("click", () => {
-  currentResearchId++;
-  topicSection.classList.add("hidden");
-  lessonSection.classList.add("hidden");
-  subjectSection.classList.remove("hidden");
- });
-
-document.getElementById("backTopics")
- .addEventListener("click", () => {
-  currentResearchId++;
-  lessonSection.classList.add("hidden");
-  topicSection.classList.remove("hidden");
- });
-
-// AUTOMATIC TOPIC RESEARCH
-
-async function startResearch() {
- const researchId = ++currentResearchId;
-
- topicSection.classList.add("hidden");
- subjectSection.classList.add("hidden");
- lessonSection.classList.remove("hidden");
-
- const level = levelSelect.value;
- const form = formSelect.value;
-
- const fullTopic =
-  selectedTopic + " " +
-  selectedSubject + " " +
-  level + " " + form +
-  " Malawi";
-
- lessonTitle.textContent = selectedTopic;
-
- lessonPath.textContent =
-  level + " / " + form + " / " + selectedSubject;
-
- researchStatus.innerHTML =
-  '<span class="loader"></span> Researching your selected topic...';
-
- lessonContent.innerHTML = "";
- imagesContainer.innerHTML = "";
- resourceLinks.innerHTML = "";
-
- displayResourceLinks(fullTopic);
-
- const results = await Promise.allSettled([
-  getWikipediaResearch(selectedTopic,selectedSubject),
-  getWikimediaImages(selectedTopic,selectedSubject)
- ]);
-
- if(researchId !== currentResearchId) return;
-
- const articleResult = results[0];
- const imageResult = results[1];
-
- if(
-  articleResult.status === "fulfilled" &&
-  articleResult.value
- ) {
-  displayResearch(articleResult.value);
-
-  researchStatus.textContent =
-   "Research retrieved. Review the information and source.";
- } else {
-  researchStatus.textContent =
-   "Automatic article research was unavailable. Explore the educational resources below.";
-
-  displayResearchFallback();
- }
-
- if(
-  imageResult.status === "fulfilled" &&
-  imageResult.value.length
- ) {
-  displayImages(imageResult.value);
- } else {
-  imagesContainer.textContent =
-   "No images were retrieved automatically.";
- }
-}
-
-// WIKIPEDIA RESEARCH
-
-async function getWikipediaResearch(topic,subject) {
- const searchTerm = topic + " " + subject;
-
- const searchUrl =
-  "https://en.wikipedia.org/w/api.php?" +
-  new URLSearchParams({
-   action:"query",
-   generator:"search",
-   gsrsearch:searchTerm,
-   gsrnamespace:"0",
-   gsrlimit:"1",
-   prop:"extracts|info",
-   exintro:"1",
-   explaintext:"1",
-   inprop:"url",
-   format:"json",
-   origin:"*"
-  });
-
- const response = await fetch(searchUrl);
-
- if(!response.ok) {
-  throw new Error("Research request failed");
- }
-
- const data = await response.json();
- const pages = data.query && data.query.pages;
-
- if(!pages) return null;
-
- const page = Object.values(pages)[0];
-
- if(!page || !page.extract) return null;
-
- return {
-  title:page.title,
-  text:page.extract,
-  url:page.fullurl ||
-   "https://en.wikipedia.org/wiki/" +
-   encodeURIComponent(page.title.replace(/ /g,"_"))
- };
-}
-
-// DISPLAY RESEARCH
-
-function displayResearch(article) {
- lessonContent.innerHTML = "";
-
- const heading = document.createElement("h3");
- heading.textContent = "1. Research findings";
-
- const sourceText = document.createElement("p");
- sourceText.textContent = article.text;
-
- const sourceLink = document.createElement("a");
- sourceLink.href = article.url;
- sourceLink.target = "_blank";
- sourceLink.rel = "noopener";
- sourceLink.textContent = "Read the original research source";
- sourceLink.style.color = "#70ceff";
-
- lessonContent.appendChild(heading);
- lessonContent.appendChild(sourceText);
- lessonContent.appendChild(sourceLink);
-
- addJHILessonGuidance();
-}
-
-// JHI LESSON STRUCTURE
-
-function displayResearchFallback() {
- lessonContent.innerHTML = `
-  <h3>Research is not yet available</h3>
-  <p>
-   JHI could not retrieve an automatic research article.
-   You can explore the educational resources below.
-  </p>
- `;
-
- addJHILessonGuidance();
-}
-
-function addJHILessonGuidance() {
- const sections = [
-  {
-   title:"2. Understanding the topic",
-   text:
-    "JHI will explain the selected topic using simple language, " +
-    "definitions, principles and examples that match the verified syllabus."
-  },
-  {
-   title:"3. Important concepts",
-   text:
-    "Important terms, facts, formulas and principles will be organised " +
-    "into clear learning notes."
-  },
-  {
-   title:"4. Examples and applications",
-   text:
-    "The lesson will use original worked examples and practical " +
-    "applications to help students understand the topic."
-  },
-  {
-   title:"5. Student exercises",
-   text:
-    "JHI will provide original practice questions, assignments " +
-    "and explanations of answers."
+function drawBoard() {
+  const w = canvas.width;
+  const h = canvas.height;
+
+  ctx.fillStyle = "#102b26";
+  ctx.fillRect(0, 0, w, h);
+
+  // Blackboard frame and texture
+  ctx.strokeStyle = "#c59a66";
+  ctx.lineWidth = 8;
+  ctx.strokeRect(12, 12, w - 24, h - 24);
+
+  ctx.fillStyle = "#ffffff";
+  ctx.font = "bold 43px Arial";
+  ctx.fillText("JHI ONLINE SCHOOL", 65, 90);
+
+  ctx.strokeStyle = "#c9dfd1";
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(65, 115);
+  ctx.lineTo(w - 65, 115);
+  ctx.stroke();
+
+  if (!running && currentScene === 0) {
+    ctx.fillStyle = "#9ce5ce";
+    ctx.font = "bold 54px Arial";
+    ctx.fillText("WELCOME TO YOUR CLASS", 100, 300);
+    ctx.font = "30px Arial";
+    ctx.fillText("Press START LESSON to begin.", 100, 370);
+    return;
   }
- ];
 
- sections.forEach(section => {
-  const heading = document.createElement("h3");
-  heading.textContent = section.title;
+  const scene = scenes[currentScene];
+  if (!scene) return;
 
-  const paragraph = document.createElement("p");
-  paragraph.textContent = section.text;
+  ctx.fillStyle = "#8fe6d0";
+  ctx.font = "bold 42px Arial";
+  ctx.fillText(scene.title, 65, 185);
 
-  lessonContent.appendChild(heading);
-  lessonContent.appendChild(paragraph);
- });
+  ctx.fillStyle = "#d7e9df";
+  ctx.font = "27px Arial";
+  ctx.fillText(scene.subtitle, 65, 240);
 
- const warning = document.createElement("div");
- warning.className = "notice";
+  const elapsed = Math.max(0, Date.now() - sceneStartedAt);
+  const visibleCount = Math.min(
+    scene.points.length,
+    Math.floor(elapsed / 1800) + 1
+  );
 
- warning.textContent =
-  "This prototype retrieves research and links to external resources. " +
-  "It does not yet use an AI model to generate complete syllabus-verified " +
-  "teaching notes or automatically mark exercises.";
+  ctx.fillStyle = "#ffffff";
+  ctx.font = "30px Arial";
 
- lessonContent.appendChild(warning);
+  for (let i = 0; i < visibleCount; i++) {
+    ctx.fillText("• " + scene.points[i], 85, 320 + i * 62);
+  }
+
+  if (elapsed > 4500) {
+    ctx.fillStyle = "#ffe58a";
+    ctx.font = "bold 38px Arial";
+    ctx.fillText(scene.formula, 85, 640);
+  }
+
+  ctx.fillStyle = "#a9c8ba";
+  ctx.font = "20px Arial";
+  ctx.fillText(
+    "Scene " + (currentScene + 1) + " of " + scenes.length,
+    w - 280,
+    h - 45
+  );
 }
 
-// WIKIMEDIA COMMONS IMAGE RESEARCH
+function animate() {
+  drawBoard();
+  animationFrame = requestAnimationFrame(animate);
+}
 
-async function getWikimediaImages(topic,subject) {
- const searchTerm = topic + " " + subject;
+function setStatus(message) {
+  statusBox.textContent = message;
+}
 
- const url =
-  "https://commons.wikimedia.org/w/api.php?" +
-  new URLSearchParams({
-   action:"query",
-   generator:"search",
-   gsrsearch:searchTerm,
-   gsrnamespace:"6",
-   gsrlimit:"8",
-   prop:"imageinfo",
-   iiprop:"url",
-   iiurlwidth:"400",
-   format:"json",
-   origin:"*"
+function updateProgress() {
+  const percent = ((currentScene + 1) / scenes.length) * 100;
+  progressFill.style.width = percent + "%";
+
+  sceneInfo.textContent =
+    "Scene " + (currentScene + 1) + " of " + scenes.length +
+    " — " + scenes[currentScene].title;
+}
+
+function getSelectedVoice() {
+  const selected = document.getElementById("voice").value;
+  const voices = speechSynthesis.getVoices();
+
+  return voices.find(v => v.name === selected) || null;
+}
+
+function loadVoices() {
+  if (!("speechSynthesis" in window)) return;
+
+  const select = document.getElementById("voice");
+  const previous = select.value;
+  const voices = speechSynthesis.getVoices();
+
+  select.innerHTML = '<option value="">Default available voice</option>';
+
+  voices.forEach(voice => {
+    const option = document.createElement("option");
+    option.value = voice.name;
+    option.textContent = voice.name + " (" + voice.lang + ")";
+    select.appendChild(option);
   });
 
- const response = await fetch(url);
-
- if(!response.ok) {
-  throw new Error("Image request failed");
- }
-
- const data = await response.json();
- const pages = data.query && data.query.pages;
-
- if(!pages) return [];
-
- return Object.values(pages)
-  .filter(page =>
-   page.imageinfo &&
-   page.imageinfo[0] &&
-   page.imageinfo[0].thumburl
-  )
-  .map(page => ({
-   title:page.title,
-   image:page.imageinfo[0].thumburl,
-   source:page.imageinfo[0].descriptionurl
-  }));
+  if (previous) select.value = previous;
 }
 
-// DISPLAY IMAGES
-
-function displayImages(images) {
- imagesContainer.innerHTML = "";
-
- images.forEach(item => {
-  const wrapper = document.createElement("div");
-
-  const link = document.createElement("a");
-  link.href = item.source;
-  link.target = "_blank";
-  link.rel = "noopener";
-
-  const image = document.createElement("img");
-  image.src = item.image;
-  image.alt = item.title;
-  image.loading = "lazy";
-
-  const caption = document.createElement("div");
-  caption.textContent = item.title.replace("File:","");
-  caption.style.marginTop = "5px";
-
-  link.appendChild(image);
-  link.appendChild(caption);
-  wrapper.appendChild(link);
-
-  imagesContainer.appendChild(wrapper);
- });
+if ("speechSynthesis" in window) {
+  loadVoices();
+  speechSynthesis.onvoiceschanged = loadVoices;
 }
 
-// EDUCATIONAL PLATFORM LINKS
+function speakScene() {
+  if (!running || paused) return;
 
-function displayResourceLinks(topic) {
- const encoded = encodeURIComponent(topic);
-
- const resources = [
-  {
-   name:"YouTube video lessons",
-   description:"Find educational videos",
-   url:"https://www.youtube.com/results?search_query=" + encoded
-  },
-  {
-   name:"FiloKin Edu",
-   description:"Search Malawi study notes and past papers",
-   url:"https://www.google.com/search?q=" +
-    encodeURIComponent("site:filokinedu.com " + topic)
-  },
-  {
-   name:"Padziwe Digital Library",
-   description:"Explore Malawi learning resources",
-   url:"https://www.google.com/search?q=" +
-    encodeURIComponent("Padziwe Digital Library " + topic)
-  },
-  {
-   name:"PreMayeso",
-   description:"Search JCE and MSCE materials",
-   url:"https://www.google.com/search?q=" +
-    encodeURIComponent("PreMayeso " + topic)
-  },
-  {
-   name:"Malawi past papers and books",
-   description:"Find related educational PDFs",
-   url:"https://www.google.com/search?q=" +
-    encodeURIComponent("Malawi MSCE JCE " + topic + " PDF")
-  },
-  {
-   name:"Educational images",
-   description:"Find diagrams and illustrations",
-   url:"https://www.google.com/search?tbm=isch&q=" + encoded
-  },
-  {
-   name:"MIE curriculum resources",
-   description:"Explore official curriculum materials",
-   url:"https://www.google.com/search?q=" +
-    encodeURIComponent("site:mie.edu.mw " + topic)
-  },
-  {
-   name:"MANEB resources",
-   description:"Explore examination information",
-   url:"https://www.google.com/search?q=" +
-    encodeURIComponent("site:maneb.edu.mw " + topic)
+  if (!("speechSynthesis" in window)) {
+    setStatus("Speech is unavailable. Please read the blackboard.");
+    return;
   }
- ];
 
- resources.forEach(resource => {
-  const link = document.createElement("a");
+  speechSynthesis.cancel();
 
-  link.className = "resource";
-  link.href = resource.url;
-  link.target = "_blank";
-  link.rel = "noopener";
+  const scene = scenes[currentScene];
+  utterance = new SpeechSynthesisUtterance(scene.narration);
 
-  const title = document.createElement("strong");
-  title.textContent = resource.name;
+  const voice = getSelectedVoice();
+  if (voice) utterance.voice = voice;
 
-  const description = document.createElement("div");
-  description.textContent = resource.description;
-  description.style.fontSize = "12px";
-  description.style.color = "#aebed2";
-  description.style.marginTop = "6px";
+  utterance.rate = Number(document.getElementById("speed").value);
+  utterance.pitch = 1;
+  utterance.volume = 1;
 
-  link.appendChild(title);
-  link.appendChild(description);
+  utterance.onstart = () => {
+    setStatus("Teaching: " + scene.title);
+  };
 
-  resourceLinks.appendChild(link);
- });
+  utterance.onend = () => {
+    if (!running || paused) return;
+
+    if (currentScene < scenes.length - 1) {
+      currentScene++;
+      beginScene();
+    } else {
+      finishLesson();
+    }
+  };
+
+  utterance.onerror = () => {
+    if (running && !paused) {
+      setStatus("Narration could not continue. Try restarting.");
+    }
+  };
+
+  speechSynthesis.speak(utterance);
 }
 
-// RESET WHEN LEVEL OR FORM CHANGES
+function beginScene() {
+  clearTimeout(lessonTimer);
+  sceneStartedAt = Date.now();
 
-function resetLearning() {
- currentResearchId++;
-
- displaySubjects();
-
- subjectSection.classList.remove("hidden");
- topicSection.classList.add("hidden");
- lessonSection.classList.add("hidden");
+  updateProgress();
+  drawBoard();
+  speakScene();
 }
 
-levelSelect.addEventListener("change",resetLearning);
-formSelect.addEventListener("change",resetLearning);
+function startLesson() {
+  if (!("speechSynthesis" in window)) {
+    setStatus("Your browser does not support speech narration.");
+    return;
+  }
 
-// START THE WEBSITE
+  stopLesson();
 
-displaySubjects();
+  currentScene = 0;
+  running = true;
+  paused = false;
 
+  setStatus("Preparing your lesson...");
+  beginScene();
+}
+
+function pauseLesson() {
+  if (!running || paused) return;
+
+  paused = true;
+  speechSynthesis.pause();
+  setStatus("Lesson paused.");
+}
+
+function resumeLesson() {
+  if (!running || !paused) return;
+
+  paused = false;
+  speechSynthesis.resume();
+  setStatus("Lesson resumed.");
+}
+
+function stopLesson() {
+  running = false;
+  paused = false;
+
+  clearTimeout(lessonTimer);
+
+  if ("speechSynthesis" in window) {
+    speechSynthesis.cancel();
+  }
+
+  setStatus("Lesson stopped.");
+}
+
+function restartLesson() {
+  startLesson();
+}
+
+function finishLesson() {
+  running = false;
+  paused = false;
+
+  progressFill.style.width = "100%";
+  sceneInfo.textContent = "All lesson scenes completed.";
+
+  setStatus("Congratulations! You have completed the lesson.");
+  drawBoard();
+}
+
+function startRecording() {
+  if (!canvas.captureStream || !window.MediaRecorder) {
+    setStatus("Video recording is not supported by this browser.");
+    return;
+  }
+
+  if (recorder && recorder.state === "recording") {
+    setStatus("Recording is already in progress.");
+    return;
+  }
+
+  try {
+    recordedChunks = [];
+    recordingStream = canvas.captureStream(25);
+
+    let options = {};
+    if (MediaRecorder.isTypeSupported("video/webm;codecs=vp9")) {
+      options.mimeType = "video/webm;codecs=vp9";
+    } else if (MediaRecorder.isTypeSupported("video/webm")) {
+      options.mimeType = "video/webm";
+    }
+
+    recorder = new MediaRecorder(recordingStream, options);
+
+    recorder.ondataavailable = event => {
+      if (event.data && event.data.size > 0) {
+        recordedChunks.push(event.data);
+      }
+    };
+
+    recorder.onstop = () => {
+      const blob = new Blob(recordedChunks, {
+        type: recorder.mimeType || "video/webm"
+      });
+
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+
+      link.href = url;
+      link.download = "JHI-AI-Teacher-Lesson.webm";
+      link.click();
+
+      setTimeout(() => URL.revokeObjectURL(url), 3000);
+
+      if (recordingStream) {
+        recordingStream.getTracks().forEach(track => track.stop());
+      }
+
+      setStatus("Video recording saved to your device.");
+    };
+
+    recorder.start();
+    setStatus("Recording blackboard animation. Start or continue the lesson.");
+  } catch (error) {
+    setStatus("Recording failed: " + error.message);
+  }
+}
+
+function stopRecording() {
+  if (recorder && recorder.state === "recording") {
+    recorder.stop();
+    setStatus("Preparing your recorded video...");
+  } else {
+    setStatus("There is no active recording.");
+  }
+}
+
+animate();
 </script>
 
 </body>
