@@ -5,683 +5,942 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>JHI Online School | JCE & MSCE</title>
+
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#080d19;color:#f5f7ff;font-family:Arial,sans-serif;line-height:1.6}
-header{background:linear-gradient(120deg,#102a55,#14204b,#25104c);padding:25px 18px;border-bottom:1px solid #273957}
-header h1{color:#63c9ff;margin:0;font-size:27px}
-header p{color:#c4d4ec;margin:5px 0 0}
-.container{max-width:1100px;margin:auto;padding:18px}
-.card{background:#111a2c;border:1px solid #273957;border-radius:13px;padding:18px;margin:16px 0;box-shadow:0 5px 20px #0003}
-h2,h3{color:#70ceff;margin-top:0}
-label{display:block;margin:12px 0 5px;color:#d8e8ff}
-input,select,textarea{width:100%;padding:12px;background:#080f1e;color:white;border:1px solid #344967;border-radius:8px;font-size:15px}
-textarea{min-height:100px;resize:vertical}
-button,.btn{border:0;border-radius:8px;padding:11px 15px;background:#087bd0;color:white;font-weight:bold;cursor:pointer;margin:5px 3px 5px 0;font-size:14px}
-button:hover,.btn:hover{background:#1199f4}
-button.secondary{background:#34445f}
-button.danger{background:#a93449}
-button:disabled{opacity:.5;cursor:not-allowed}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
-.small{font-size:13px;color:#a9bad4}
-.muted{color:#a9bad4}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#080d19;
+ color:#eef5ff;
+}
+header{
+ padding:20px;
+ background:linear-gradient(120deg,#102a55,#14204b,#25104c);
+ border-bottom:1px solid #263957;
+}
+.brand{font-size:23px;font-weight:bold;color:#70ceff}
+.subbrand{font-size:12px;color:#b9c9df;margin-top:6px}
+main{max-width:1100px;margin:auto;padding:20px}
+.welcome{
+ padding:22px;
+ border-radius:16px;
+ background:linear-gradient(120deg,#102a55,#18234b);
+ margin-bottom:22px;
+}
+h1{font-size:25px;margin:0 0 8px}
+h2{font-size:20px;color:#70ceff;margin:25px 0 12px}
+h3{color:#70ceff}
+p{line-height:1.6;color:#c6d3e5}
+.panel{
+ background:#111a2c;
+ border:1px solid #243550;
+ border-radius:14px;
+ padding:17px;
+ margin:15px 0;
+}
+.selectors{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+select{
+ width:100%;
+ padding:14px;
+ background:#0b1425;
+ color:white;
+ border:1px solid #355174;
+ border-radius:9px;
+ font-size:15px;
+}
+.grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(145px,1fr));
+ gap:12px;
+}
+.subject,.topic{
+ background:#111d32;
+ border:1px solid #293e5d;
+ border-radius:12px;
+ padding:16px;
+ text-align:left;
+ color:white;
+ cursor:pointer;
+ transition:.2s;
+}
+.subject:hover,.topic:hover{
+ border-color:#55c5ff;
+ background:#172b49;
+ transform:translateY(-2px);
+}
+.subject strong{display:block;color:#78d1ff;margin-bottom:7px}
+.subject small,.topic small{color:#aebed2}
+.topic{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:8px;
+}
+.topic span{color:#70ceff;font-size:20px}
 .hidden{display:none!important}
-.pill{display:inline-block;background:#153d60;color:#80d4ff;border-radius:20px;padding:4px 10px;font-size:12px;margin:3px}
-.result{background:#0b1425;border:1px solid #293d5b;border-radius:9px;padding:13px;margin:10px 0}
-.result img{max-width:100%;height:160px;object-fit:cover;border-radius:7px}
-.result a{color:#75ceff}
-.topnav{display:flex;gap:7px;flex-wrap:wrap;margin-top:15px}
-.topnav button{background:#263b59}
-.topnav button.active{background:#087bd0}
-.stat{background:#0b1425;border:1px solid #293d5b;padding:15px;border-radius:10px}
-.stat strong{display:block;color:#70ceff;font-size:25px}
-.progress{height:12px;background:#26364d;border-radius:20px;overflow:hidden}
-.progress span{display:block;height:100%;background:#0b91e8;width:0}
-footer{text-align:center;color:#8194b2;padding:25px}
-hr{border:0;border-top:1px solid #293d5b;margin:18px 0}
-a{color:#75ceff}
-@media(max-width:600px){header h1{font-size:22px}.container{padding:12px}.card{padding:14px}}
+.notice{
+ padding:12px;
+ background:#302719;
+ border:1px solid #70572a;
+ border-radius:9px;
+ color:#ffdda0;
+ font-size:13px;
+ line-height:1.5;
+}
+.status{
+ padding:13px;
+ background:#0b2138;
+ border:1px solid #24517a;
+ border-radius:9px;
+ color:#9bdcff;
+ margin:12px 0;
+}
+.lesson h3{margin-top:23px}
+.lesson p{white-space:pre-wrap}
+.resource-grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+ gap:10px;
+}
+.resource{
+ display:block;
+ padding:14px;
+ background:#17243a;
+ border:1px solid #2a4567;
+ border-radius:10px;
+ color:#83d4ff;
+ text-decoration:none;
+}
+.resource:hover{background:#203654}
+.image-grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(145px,1fr));
+ gap:10px;
+}
+.image-grid img{
+ width:100%;
+ height:130px;
+ object-fit:cover;
+ border-radius:9px;
+ background:#17243a;
+}
+.image-grid a{
+ color:#9bdcff;
+ font-size:12px;
+ text-decoration:none;
+}
+.muted{font-size:12px;color:#91a5bd}
+.back{
+ background:#1b3556;
+ color:#bde8ff;
+ border:1px solid #365b80;
+ border-radius:8px;
+ padding:10px 14px;
+ cursor:pointer;
+}
+.footer{
+ text-align:center;
+ color:#8295ad;
+ padding:25px;
+ font-size:12px;
+}
+.loader{
+ display:inline-block;
+ width:15px;
+ height:15px;
+ border:2px solid #315579;
+ border-top-color:#70ceff;
+ border-radius:50%;
+ animation:spin .8s linear infinite;
+ vertical-align:middle;
+ margin-right:8px;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:550px){
+ main{padding:13px}
+ .selectors{grid-template-columns:1fr}
+ .welcome{padding:17px}
+ h1{font-size:22px}
+}
 </style>
 </head>
+
 <body>
+
 <header>
-  <div class="container">
-    <h1>JHI ONLINE SCHOOL</h1>
-    <p>Intelligent learning platform | JCE & MSCE</p>
-    <div class="topnav">
-      <button onclick="showSection('home')" class="active">Home</button>
-      <button onclick="showSection('research')">Research & Lessons</button>
-      <button onclick="showSection('courses')">Subjects</button>
-      <button onclick="showSection('progress')">My Progress</button>
-    </div>
-  </div>
+ <div class="brand">JHI ONLINE SCHOOL</div>
+ <div class="subbrand">
+  JCE & MSCE • Your classroom, wherever you are
+ </div>
 </header>
 
-<main class="container">
+<main>
 
-<section id="home">
-  <div class="card">
-    <h2>Welcome to JHI Online School</h2>
-    <p>Learn, research, practise and track your academic progress from one place.</p>
-    <div class="grid">
-      <div class="stat"><strong>JCE</strong><span>Junior Certificate Education</span></div>
-      <div class="stat"><strong>MSCE</strong><span>Malawi School Certificate Education</span></div>
-      <div class="stat"><strong>14</strong><span>Available subjects</span></div>
-    </div>
-  </div>
-
-  <div class="card">
-    <h2>Student profile</h2>
-    <label>Student name</label>
-    <input id="studentName" placeholder="Enter your full name">
-    <label>Education level</label>
-    <select id="studentLevel">
-      <option value="JCE">JCE</option>
-      <option value="MSCE">MSCE</option>
-    </select>
-    <label>Form</label>
-    <select id="studentForm">
-      <option>Form 1</option><option>Form 2</option>
-      <option>Form 3</option><option>Form 4</option>
-    </select>
-    <label>Favourite subject</label>
-    <select id="studentSubject"></select>
-    <button onclick="saveProfile()">Save student profile</button>
-    <p id="profileMessage" class="small"></p>
-  </div>
-
-  <div class="card">
-    <h2>Start learning</h2>
-    <p>Enter a topic to research learning materials, discover illustrations and prepare a lesson draft.</p>
-    <button onclick="showSection('research')">Open learning centre</button>
-  </div>
+<section class="welcome">
+ <h1>Welcome to JHI Learning</h1>
+ <p>
+  Select your examination level, form and subject.
+  Choose a topic to begin your learning journey.
+ </p>
 </section>
 
-<section id="courses" class="hidden">
-  <div class="card">
-    <h2>Available subjects</h2>
-    <p class="muted">Select a subject to begin exploring its learning materials.</p>
-    <div id="subjectList" class="grid"></div>
-  </div>
+<section class="panel">
+ <h2 style="margin-top:0">Your learning programme</h2>
+
+ <div class="selectors">
+  <select id="level">
+   <option value="MSCE">MSCE</option>
+   <option value="JCE">JCE</option>
+  </select>
+
+  <select id="form">
+   <option value="Form 1">Form 1</option>
+   <option value="Form 2">Form 2</option>
+   <option value="Form 3" selected>Form 3</option>
+   <option value="Form 4">Form 4</option>
+  </select>
+ </div>
 </section>
 
-<section id="research" class="hidden">
-  <div class="card">
-    <h2>1. Research a learning topic</h2>
-    <label>Enter your subject</label>
-    <select id="researchSubject"></select>
-    <label>Enter your topic</label>
-    <input id="topicInput" placeholder="Example: Photosynthesis">
-    <label>Additional instructions (optional)</label>
-    <textarea id="instructions" placeholder="What should the lesson explain?"></textarea>
-    <button onclick="startResearch()">Start internet research</button>
-    <button class="secondary" onclick="clearResearch()">Clear</button>
-    <p id="researchStatus" class="small"></p>
-  </div>
-
-  <div class="card">
-    <h2>2. Explore search engines</h2>
-    <p class="small">Search for additional educational resources on the internet.</p>
-    <button onclick="searchWeb('google')">Google</button>
-    <button onclick="searchWeb('bing')">Bing</button>
-    <button onclick="searchWeb('images')">Google Images</button>
-    <button onclick="searchWeb('youtube')">YouTube</button>
-  </div>
-
-  <div class="card">
-    <h2>3. Research information</h2>
-    <div id="researchResults"><p class="muted">Your research information will appear here.</p></div>
-  </div>
-
-  <div class="card">
-    <h2>4. Discover visual material</h2>
-    <div id="imageResults"><p class="muted">Relevant illustrations will appear here.</p></div>
-  </div>
-
-  <div class="card">
-    <h2>5. Selected learning images</h2>
-    <div id="selectedImages"><p class="muted">No images selected yet.</p></div>
-  </div>
-
-  <div class="card">
-    <h2>6. Research sources</h2>
-    <div id="sourceResults"><p class="muted">Research sources will appear here.</p></div>
-  </div>
-
-  <div class="card">
-    <h2>7. JHI Intelligent Lesson Builder</h2>
-    <p class="small">Build a structured lesson draft using the research gathered above. Always verify syllabus coverage and source accuracy before publishing.</p>
-    <button onclick="buildLesson()">Build lesson draft</button>
-    <button class="secondary" onclick="printLesson()">Download / print lesson as PDF</button>
-    <div id="lessonOutput"></div>
-  </div>
-
-  <div class="card">
-    <h2>8. Practice assessment</h2>
-    <button onclick="generateQuiz()">Generate practice questions</button>
-    <div id="quizOutput"></div>
-  </div>
+<section id="subjectSection">
+ <h2>Choose your subject</h2>
+ <div id="subjects" class="grid"></div>
 </section>
 
-<section id="progress" class="hidden">
-  <div class="card">
-    <h2>My learning progress</h2>
-    <div class="grid">
-      <div class="stat"><strong id="completedCount">0</strong>Lessons completed</div>
-      <div class="stat"><strong id="quizCount">0</strong>Quizzes attempted</div>
-    </div>
-    <h3>Completion progress</h3>
-    <div class="progress"><span id="progressBar"></span></div>
-    <p id="progressText" class="small">Start learning to record your progress.</p>
-    <div id="progressHistory"></div>
+<section id="topicSection" class="hidden">
+ <button class="back" id="backSubjects">
+  ← Back to subjects
+ </button>
+
+ <h2 id="subjectHeading">Subject topics</h2>
+
+ <div class="notice">
+  These are starter topic suggestions, not yet verified
+  against the current official Malawi syllabus. Verified
+  MIE/MANEB syllabus topics will replace them.
+ </div>
+
+ <div id="topics" class="grid" style="margin-top:14px"></div>
+</section>
+
+<section id="lessonSection" class="hidden">
+
+ <button class="back" id="backTopics">
+  ← Back to topics
+ </button>
+
+ <div class="panel">
+  <div class="muted" id="lessonPath"></div>
+  <h2 id="lessonTitle" style="margin-bottom:5px"></h2>
+
+  <div id="researchStatus" class="status">
+   Preparing research...
   </div>
+
+  <div id="lessonContent" class="lesson"></div>
+ </div>
+
+ <div class="panel">
+  <h2 style="margin-top:0">Educational videos and resources</h2>
+  <p>
+   Explore relevant learning materials from educational
+   platforms and other sources.
+  </p>
+  <div id="resourceLinks" class="resource-grid"></div>
+ </div>
+
+ <div class="panel">
+  <h2 style="margin-top:0">Related educational images</h2>
+  <div id="images" class="image-grid"></div>
+  <p class="muted">
+   Images are retrieved from Wikimedia Commons.
+   Open the source to check licensing and attribution.
+  </p>
+ </div>
+
 </section>
 
 </main>
-<footer>JHI Online School | Learning for a brighter future</footer>
+
+<footer class="footer">
+ JHI Online School • Original learning resources • COMZ Multimedia
+</footer>
 
 <script>
+// ========================================
+// JHI ONLINE SCHOOL
+// SUBJECT, TOPIC AND RESEARCH ENGINE
+// ========================================
 
-const SUBJECTS = [
- "Mathematics","Additional Mathematics","Physics","Chemistry",
- "Biology","Agriculture","English","Chichewa","Life Skills",
- "Social Studies","Geography","Bible Knowledge","French","Business Studies"
+const subjectsList = [
+ "Mathematics",
+ "Additional Mathematics",
+ "Physics",
+ "Chemistry",
+ "Biology",
+ "Agriculture",
+ "English",
+ "Chichewa",
+ "Life Skills",
+ "Social Studies",
+ "Geography",
+ "Bible Knowledge",
+ "French",
+ "Business Studies"
 ];
 
-let researchData = [];
-let imageData = [];
-let chosenImages = [];
-let currentQuiz = [];
-let completedLessons = JSON.parse(localStorage.getItem("jhiCompleted") || "[]");
-let quizAttempts = Number(localStorage.getItem("jhiQuizAttempts") || 0);
+// STARTER TOPICS - NOT OFFICIAL VERIFIED SYLLABUSES
 
-const $ = id => document.getElementById(id);
+const topicCatalogue = {
+ "Mathematics":[
+  "Numbers and numeration",
+  "Fractions, decimals and percentages",
+  "Algebra",
+  "Equations and inequalities",
+  "Geometry",
+  "Mensuration",
+  "Statistics",
+  "Probability",
+  "Graphs and functions"
+ ],
+ "Additional Mathematics":[
+  "Functions",
+  "Quadratic equations",
+  "Trigonometry",
+  "Differentiation",
+  "Integration",
+  "Sequences and series",
+  "Vectors",
+  "Coordinate geometry"
+ ],
+ "Physics":[
+  "Measurement",
+  "Motion",
+  "Force",
+  "Work, energy and power",
+  "Pressure",
+  "Heat",
+  "Waves",
+  "Light",
+  "Electricity",
+  "Magnetism"
+ ],
+ "Chemistry":[
+  "States of matter",
+  "Atomic structure",
+  "Elements and compounds",
+  "Chemical bonding",
+  "Chemical reactions",
+  "Acids, bases and salts",
+  "Metals and non-metals",
+  "Organic chemistry",
+  "Electrolysis"
+ ],
+ "Biology":[
+  "Characteristics of living organisms",
+  "Cell structure and organisation",
+  "Nutrition",
+  "Transport in organisms",
+  "Respiration",
+  "Reproduction",
+  "Genetics",
+  "Ecology",
+  "Health and diseases"
+ ],
+ "Agriculture":[
+  "Introduction to agriculture",
+  "Soil science",
+  "Crop production",
+  "Livestock production",
+  "Farm tools and equipment",
+  "Agricultural economics",
+  "Farm management",
+  "Pest and disease control"
+ ],
+ "English":[
+  "Grammar",
+  "Parts of speech",
+  "Sentence construction",
+  "Comprehension",
+  "Summary writing",
+  "Essay writing",
+  "Vocabulary",
+  "Oral communication"
+ ],
+ "Chichewa":[
+  "Chiyankhulo ndi galamala",
+  "Mitundu ya mawu",
+  "Kapangidwe ka ziganizo",
+  "Kuwerenga ndi kumvetsa",
+  "Kulemba nkhani",
+  "Kumvetsera ndi kulankhula",
+  "Miyambi ndi zining'a"
+ ],
+ "Life Skills":[
+  "Personal development",
+  "Communication skills",
+  "Decision making",
+  "Problem solving",
+  "Relationships",
+  "Health and wellbeing",
+  "Leadership",
+  "Responsible behaviour"
+ ],
+ "Social Studies":[
+  "Family and society",
+  "Culture and identity",
+  "Population",
+  "Government and citizenship",
+  "Human rights",
+  "Economic activities",
+  "Environmental issues"
+ ],
+ "Geography":[
+  "The solar system",
+  "Maps and map reading",
+  "Weather and climate",
+  "Rocks and soils",
+  "Landforms",
+  "Population geography",
+  "Agriculture and industry",
+  "Environmental management"
+ ],
+ "Bible Knowledge":[
+  "The Old Testament",
+  "The New Testament",
+  "The life and teachings of Jesus",
+  "The early church",
+  "Christian beliefs",
+  "Biblical leadership",
+  "Christian living"
+ ],
+ "French":[
+  "Greetings and introductions",
+  "French pronunciation",
+  "Numbers and dates",
+  "Articles and nouns",
+  "Present tense",
+  "Sentence construction",
+  "Everyday conversations",
+  "Reading comprehension"
+ ],
+ "Business Studies":[
+  "Introduction to business",
+  "Forms of business ownership",
+  "Entrepreneurship",
+  "Marketing",
+  "Business finance",
+  "Bookkeeping",
+  "Business communication",
+  "Production and distribution"
+ ]
+};
 
-function escapeHTML(value) {
- return String(value).replace(/[&<>"']/g, char => ({
-  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
- }[char]));
+// ELEMENTS
+
+const levelSelect = document.getElementById("level");
+const formSelect = document.getElementById("form");
+
+const subjectSection = document.getElementById("subjectSection");
+const topicSection = document.getElementById("topicSection");
+const lessonSection = document.getElementById("lessonSection");
+
+const subjectsContainer = document.getElementById("subjects");
+const topicsContainer = document.getElementById("topics");
+
+const subjectHeading = document.getElementById("subjectHeading");
+const lessonTitle = document.getElementById("lessonTitle");
+const lessonPath = document.getElementById("lessonPath");
+
+const researchStatus = document.getElementById("researchStatus");
+const lessonContent = document.getElementById("lessonContent");
+const resourceLinks = document.getElementById("resourceLinks");
+const imagesContainer = document.getElementById("images");
+
+let selectedSubject = "";
+let selectedTopic = "";
+let currentResearchId = 0;
+
+// SUBJECT ICONS
+
+function getSubjectIcon(subject) {
+ const icons = {
+  "Mathematics":"📐",
+  "Additional Mathematics":"📊",
+  "Physics":"⚛️",
+  "Chemistry":"🧪",
+  "Biology":"🧬",
+  "Agriculture":"🌱",
+  "English":"📖",
+  "Chichewa":"✍️",
+  "Life Skills":"🤝",
+  "Social Studies":"🌍",
+  "Geography":"🗺️",
+  "Bible Knowledge":"📜",
+  "French":"🇫🇷",
+  "Business Studies":"💼"
+ };
+
+ return icons[subject] || "📚";
 }
 
-function fillSubjects() {
- ["studentSubject","researchSubject"].forEach(id => {
-  $(id).innerHTML = SUBJECTS.map(s =>
-   `<option value="${escapeHTML(s)}">${escapeHTML(s)}</option>`
-  ).join("");
+// DISPLAY SUBJECTS
+
+function displaySubjects() {
+ subjectsContainer.innerHTML = "";
+
+ subjectsList.forEach(subject => {
+  const card = document.createElement("button");
+  card.className = "subject";
+
+  const title = document.createElement("strong");
+  title.textContent = getSubjectIcon(subject) + " " + subject;
+
+  const description = document.createElement("small");
+  description.textContent = "Open subject topics →";
+
+  card.appendChild(title);
+  card.appendChild(description);
+
+  card.addEventListener("click", () => {
+   selectedSubject = subject;
+   displayTopics();
+  });
+
+  subjectsContainer.appendChild(card);
+ });
+}
+
+// DISPLAY TOPICS
+
+function displayTopics() {
+ subjectSection.classList.add("hidden");
+ lessonSection.classList.add("hidden");
+ topicSection.classList.remove("hidden");
+
+ subjectHeading.textContent =
+  selectedSubject + " — " +
+  levelSelect.value + " " +
+  formSelect.value;
+
+ topicsContainer.innerHTML = "";
+
+ const topics = topicCatalogue[selectedSubject] || [];
+
+ topics.forEach(topic => {
+  const button = document.createElement("button");
+  button.className = "topic";
+
+  const name = document.createElement("span");
+  name.textContent = topic;
+
+  const arrow = document.createElement("span");
+  arrow.textContent = "›";
+
+  button.appendChild(name);
+  button.appendChild(arrow);
+
+  button.addEventListener("click", () => {
+   selectedTopic = topic;
+   startResearch();
+  });
+
+  topicsContainer.appendChild(button);
+ });
+}
+
+// NAVIGATION
+
+document.getElementById("backSubjects")
+ .addEventListener("click", () => {
+  currentResearchId++;
+  topicSection.classList.add("hidden");
+  lessonSection.classList.add("hidden");
+  subjectSection.classList.remove("hidden");
  });
 
- $("subjectList").innerHTML = SUBJECTS.map(s => `
-  <div class="result">
-   <h3>${escapeHTML(s)}</h3>
-   <button onclick="chooseSubject('${escapeHTML(s)}')">Explore subject</button>
-  </div>
- `).join("");
-}
+document.getElementById("backTopics")
+ .addEventListener("click", () => {
+  currentResearchId++;
+  lessonSection.classList.add("hidden");
+  topicSection.classList.remove("hidden");
+ });
 
-function chooseSubject(subject) {
- $("researchSubject").value = subject;
- showSection("research");
-}
-
-function showSection(id) {
- document.querySelectorAll("main section").forEach(section =>
-  section.classList.add("hidden")
- );
- $(id).classList.remove("hidden");
-
- document.querySelectorAll(".topnav button").forEach(button =>
-  button.classList.remove("active")
- );
- const active = [...document.querySelectorAll(".topnav button")]
-  .find(button => button.getAttribute("onclick") === `showSection('${id}')`);
- if(active) active.classList.add("active");
-
- if(id === "progress") updateProgress();
-}
-
-function saveProfile() {
- const profile = {
-  name:$("studentName").value.trim(),
-  level:$("studentLevel").value,
-  form:$("studentForm").value,
-  subject:$("studentSubject").value
- };
-
- if(!profile.name) {
-  $("profileMessage").textContent = "Please enter your name.";
-  return;
- }
-
- localStorage.setItem("jhiStudentProfile",JSON.stringify(profile));
- $("profileMessage").textContent = "Profile saved successfully on this device.";
-}
-
-function loadProfile() {
- const profile = JSON.parse(localStorage.getItem("jhiStudentProfile") || "null");
- if(!profile) return;
- $("studentName").value = profile.name || "";
- $("studentLevel").value = profile.level || "JCE";
- $("studentForm").value = profile.form || "Form 1";
- $("studentSubject").value = profile.subject || SUBJECTS[0];
-}
-
-function searchWeb(engine) {
- const topic = $("topicInput").value.trim();
- if(!topic) {
-  alert("Enter a topic first.");
-  return;
- }
-
- const subject = $("researchSubject").value;
- const query = encodeURIComponent(subject + " " + topic + " Malawi syllabus");
- const urls = {
-  google:"https://www.google.com/search?q="+query,
-  bing:"https://www.bing.com/search?q="+query,
-  images:"https://www.google.com/search?tbm=isch&q="+query,
-  youtube:"https://www.youtube.com/results?search_query="+query
- };
- window.open(urls[engine],"_blank","noopener");
-}
+// AUTOMATIC TOPIC RESEARCH
 
 async function startResearch() {
- const topic = $("topicInput").value.trim();
- const subject = $("researchSubject").value;
+ const researchId = ++currentResearchId;
 
- if(!topic) {
-  alert("Please enter a learning topic.");
-  return;
- }
+ topicSection.classList.add("hidden");
+ subjectSection.classList.add("hidden");
+ lessonSection.classList.remove("hidden");
 
- researchData = [];
- imageData = [];
- chosenImages = [];
+ const level = levelSelect.value;
+ const form = formSelect.value;
 
- $("researchStatus").textContent = "Researching information and discovering images...";
- $("researchResults").innerHTML = '<p class="muted">Searching educational information...</p>';
- $("imageResults").innerHTML = '<p class="muted">Discovering images...</p>';
- $("selectedImages").innerHTML = '<p class="muted">No images selected yet.</p>';
- $("sourceResults").innerHTML = '<p class="muted">Collecting sources...</p>';
- $("lessonOutput").innerHTML = "";
- $("quizOutput").innerHTML = "";
+ const fullTopic =
+  selectedTopic + " " +
+  selectedSubject + " " +
+  level + " " + form +
+  " Malawi";
 
- const query = subject + " " + topic;
+ lessonTitle.textContent = selectedTopic;
+
+ lessonPath.textContent =
+  level + " / " + form + " / " + selectedSubject;
+
+ researchStatus.innerHTML =
+  '<span class="loader"></span> Researching your selected topic...';
+
+ lessonContent.innerHTML = "";
+ imagesContainer.innerHTML = "";
+ resourceLinks.innerHTML = "";
+
+ displayResourceLinks(fullTopic);
 
  const results = await Promise.allSettled([
-  getWikipedia(query),
-  getImages(query)
+  getWikipediaResearch(selectedTopic,selectedSubject),
+  getWikimediaImages(selectedTopic,selectedSubject)
  ]);
 
- if(results[0].status === "fulfilled") {
-  researchData = results[0].value;
+ if(researchId !== currentResearchId) return;
+
+ const articleResult = results[0];
+ const imageResult = results[1];
+
+ if(
+  articleResult.status === "fulfilled" &&
+  articleResult.value
+ ) {
+  displayResearch(articleResult.value);
+
+  researchStatus.textContent =
+   "Research retrieved. Review the information and source.";
  } else {
-  $("researchResults").innerHTML = "<p>Research information could not be retrieved. Try again or use the search engines above.</p>";
+  researchStatus.textContent =
+   "Automatic article research was unavailable. Explore the educational resources below.";
+
+  displayResearchFallback();
  }
 
- if(results[1].status === "fulfilled") {
-  imageData = results[1].value;
+ if(
+  imageResult.status === "fulfilled" &&
+  imageResult.value.length
+ ) {
+  displayImages(imageResult.value);
  } else {
-  $("imageResults").innerHTML = "<p>Images could not be retrieved.</p>";
+  imagesContainer.textContent =
+   "No images were retrieved automatically.";
+ }
+}
+
+// WIKIPEDIA RESEARCH
+
+async function getWikipediaResearch(topic,subject) {
+ const searchTerm = topic + " " + subject;
+
+ const searchUrl =
+  "https://en.wikipedia.org/w/api.php?" +
+  new URLSearchParams({
+   action:"query",
+   generator:"search",
+   gsrsearch:searchTerm,
+   gsrnamespace:"0",
+   gsrlimit:"1",
+   prop:"extracts|info",
+   exintro:"1",
+   explaintext:"1",
+   inprop:"url",
+   format:"json",
+   origin:"*"
+  });
+
+ const response = await fetch(searchUrl);
+
+ if(!response.ok) {
+  throw new Error("Research request failed");
  }
 
- displayResearch();
- displayImages();
+ const data = await response.json();
+ const pages = data.query && data.query.pages;
 
- $("researchStatus").textContent =
-  "Research completed where sources were available. Check the material before using it in a lesson.";
+ if(!pages) return null;
+
+ const page = Object.values(pages)[0];
+
+ if(!page || !page.extract) return null;
+
+ return {
+  title:page.title,
+  text:page.extract,
+  url:page.fullurl ||
+   "https://en.wikipedia.org/wiki/" +
+   encodeURIComponent(page.title.replace(/ /g,"_"))
+ };
 }
 
-async function getWikipedia(query) {
- const url = "https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch="
-  + encodeURIComponent(query)
-  + "&format=json&origin=*&srlimit=7";
+// DISPLAY RESEARCH
 
- const response = await fetch(url);
- if(!response.ok) throw new Error("Wikipedia request failed");
+function displayResearch(article) {
+ lessonContent.innerHTML = "";
 
- const data = await response.json();
- return (data.query?.search || []).map(item => ({
-  title:item.title,
-  snippet:item.snippet.replace(/<[^>]*>/g,""),
-  url:"https://en.wikipedia.org/wiki/" + encodeURIComponent(item.title.replace(/ /g,"_"))
- }));
+ const heading = document.createElement("h3");
+ heading.textContent = "1. Research findings";
+
+ const sourceText = document.createElement("p");
+ sourceText.textContent = article.text;
+
+ const sourceLink = document.createElement("a");
+ sourceLink.href = article.url;
+ sourceLink.target = "_blank";
+ sourceLink.rel = "noopener";
+ sourceLink.textContent = "Read the original research source";
+ sourceLink.style.color = "#70ceff";
+
+ lessonContent.appendChild(heading);
+ lessonContent.appendChild(sourceText);
+ lessonContent.appendChild(sourceLink);
+
+ addJHILessonGuidance();
 }
 
-async function getImages(query) {
- const url = "https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch="
-  + encodeURIComponent(query)
-  + "&gsrnamespace=6&gsrlimit=8&prop=imageinfo&iiprop=url&iiurlwidth=500&format=json&origin=*";
+// JHI LESSON STRUCTURE
+
+function displayResearchFallback() {
+ lessonContent.innerHTML = `
+  <h3>Research is not yet available</h3>
+  <p>
+   JHI could not retrieve an automatic research article.
+   You can explore the educational resources below.
+  </p>
+ `;
+
+ addJHILessonGuidance();
+}
+
+function addJHILessonGuidance() {
+ const sections = [
+  {
+   title:"2. Understanding the topic",
+   text:
+    "JHI will explain the selected topic using simple language, " +
+    "definitions, principles and examples that match the verified syllabus."
+  },
+  {
+   title:"3. Important concepts",
+   text:
+    "Important terms, facts, formulas and principles will be organised " +
+    "into clear learning notes."
+  },
+  {
+   title:"4. Examples and applications",
+   text:
+    "The lesson will use original worked examples and practical " +
+    "applications to help students understand the topic."
+  },
+  {
+   title:"5. Student exercises",
+   text:
+    "JHI will provide original practice questions, assignments " +
+    "and explanations of answers."
+  }
+ ];
+
+ sections.forEach(section => {
+  const heading = document.createElement("h3");
+  heading.textContent = section.title;
+
+  const paragraph = document.createElement("p");
+  paragraph.textContent = section.text;
+
+  lessonContent.appendChild(heading);
+  lessonContent.appendChild(paragraph);
+ });
+
+ const warning = document.createElement("div");
+ warning.className = "notice";
+
+ warning.textContent =
+  "This prototype retrieves research and links to external resources. " +
+  "It does not yet use an AI model to generate complete syllabus-verified " +
+  "teaching notes or automatically mark exercises.";
+
+ lessonContent.appendChild(warning);
+}
+
+// WIKIMEDIA COMMONS IMAGE RESEARCH
+
+async function getWikimediaImages(topic,subject) {
+ const searchTerm = topic + " " + subject;
+
+ const url =
+  "https://commons.wikimedia.org/w/api.php?" +
+  new URLSearchParams({
+   action:"query",
+   generator:"search",
+   gsrsearch:searchTerm,
+   gsrnamespace:"6",
+   gsrlimit:"8",
+   prop:"imageinfo",
+   iiprop:"url",
+   iiurlwidth:"400",
+   format:"json",
+   origin:"*"
+  });
 
  const response = await fetch(url);
- if(!response.ok) throw new Error("Image request failed");
+
+ if(!response.ok) {
+  throw new Error("Image request failed");
+ }
 
  const data = await response.json();
- return Object.values(data.query?.pages || {})
-  .filter(page => page.imageinfo?.[0]?.thumburl)
+ const pages = data.query && data.query.pages;
+
+ if(!pages) return [];
+
+ return Object.values(pages)
+  .filter(page =>
+   page.imageinfo &&
+   page.imageinfo[0] &&
+   page.imageinfo[0].thumburl
+  )
   .map(page => ({
-   title:page.title.replace("File:",""),
-   url:page.imageinfo[0].thumburl,
-   source:"https://commons.wikimedia.org/wiki/" + encodeURIComponent(page.title.replace(/ /g,"_"))
+   title:page.title,
+   image:page.imageinfo[0].thumburl,
+   source:page.imageinfo[0].descriptionurl
   }));
 }
 
-function displayResearch() {
- const container = $("researchResults");
- const sources = $("sourceResults");
+// DISPLAY IMAGES
 
- if(!researchData.length) {
-  container.innerHTML = "<p>No research results were returned. Use Google or Bing to continue researching.</p>";
-  sources.innerHTML = "<p>No sources available yet.</p>";
-  return;
- }
+function displayImages(images) {
+ imagesContainer.innerHTML = "";
 
- container.innerHTML = researchData.map((item,index) => `
-  <div class="result">
-   <h3>${escapeHTML(item.title)}</h3>
-   <p>${escapeHTML(item.snippet)}</p>
-   <a href="${escapeHTML(item.url)}" target="_blank" rel="noopener">Read source</a>
-  </div>
- `).join("");
+ images.forEach(item => {
+  const wrapper = document.createElement("div");
 
- sources.innerHTML = researchData.map(item => `
-  <div class="result">
-   <a href="${escapeHTML(item.url)}" target="_blank" rel="noopener">
-    ${escapeHTML(item.title)}
-   </a>
-  </div>
- `).join("");
+  const link = document.createElement("a");
+  link.href = item.source;
+  link.target = "_blank";
+  link.rel = "noopener";
+
+  const image = document.createElement("img");
+  image.src = item.image;
+  image.alt = item.title;
+  image.loading = "lazy";
+
+  const caption = document.createElement("div");
+  caption.textContent = item.title.replace("File:","");
+  caption.style.marginTop = "5px";
+
+  link.appendChild(image);
+  link.appendChild(caption);
+  wrapper.appendChild(link);
+
+  imagesContainer.appendChild(wrapper);
+ });
 }
 
-function displayImages() {
- const container = $("imageResults");
+// EDUCATIONAL PLATFORM LINKS
 
- if(!imageData.length) {
-  container.innerHTML = "<p>No images found. Try a different topic or use Google Images.</p>";
-  return;
- }
+function displayResourceLinks(topic) {
+ const encoded = encodeURIComponent(topic);
 
- container.innerHTML = imageData.map((item,index) => `
-  <div class="result">
-   <img src="${escapeHTML(item.url)}" alt="${escapeHTML(item.title)}" loading="lazy">
-   <p>${escapeHTML(item.title)}</p>
-   <a href="${escapeHTML(item.source)}" target="_blank" rel="noopener">Image source</a>
-   <br>
-   <button onclick="selectImage(${index})">Select image</button>
-  </div>
- `).join("");
-}
-
-function selectImage(index) {
- const image = imageData[index];
- if(!image) return;
-
- if(chosenImages.some(item => item.url === image.url)) {
-  alert("This image is already selected.");
-  return;
- }
-
- chosenImages.push(image);
- displaySelectedImages();
-}
-
-function removeImage(index) {
- chosenImages.splice(index,1);
- displaySelectedImages();
-}
-
-function displaySelectedImages() {
- if(!chosenImages.length) {
-  $("selectedImages").innerHTML = "<p class='muted'>No images selected yet.</p>";
-  return;
- }
-
- $("selectedImages").innerHTML = chosenImages.map((item,index) => `
-  <div class="result">
-   <img src="${escapeHTML(item.url)}" alt="${escapeHTML(item.title)}">
-   <p>${escapeHTML(item.title)}</p>
-   <button class="danger" onclick="removeImage(${index})">Remove image</button>
-  </div>
- `).join("");
-}
-
-function buildLesson() {
- const topic = $("topicInput").value.trim();
- const subject = $("researchSubject").value;
- const instructions = $("instructions").value.trim();
- const profile = JSON.parse(localStorage.getItem("jhiStudentProfile") || "null");
- const level = profile?.level || $("studentLevel").value;
- const form = profile?.form || $("studentForm").value;
-
- if(!topic) {
-  alert("Enter a topic before building a lesson.");
-  return;
- }
-
- const snippets = researchData.length
-  ? researchData.map(item => `
-    <div class="result">
-     <h3>${escapeHTML(item.title)}</h3>
-     <p>${escapeHTML(item.snippet)}</p>
-     <a href="${escapeHTML(item.url)}" target="_blank" rel="noopener">View source</a>
-    </div>
-   `).join("")
-  : "<p>No research snippets available. Conduct research before publishing this lesson.</p>";
-
- const pictures = chosenImages.map(item => `
-  <div class="result">
-   <img src="${escapeHTML(item.url)}" alt="${escapeHTML(item.title)}">
-   <p>${escapeHTML(item.title)}</p>
-   <a href="${escapeHTML(item.source)}" target="_blank" rel="noopener">Image source</a>
-  </div>
- `).join("");
-
- $("lessonOutput").innerHTML = `
-  <div id="printableLesson">
-   <hr>
-   <h2>${escapeHTML(topic)}</h2>
-   <p><strong>Subject:</strong> ${escapeHTML(subject)}</p>
-   <p><strong>Level:</strong> ${escapeHTML(level)} | ${escapeHTML(form)}</p>
-
-   <h3>Learning objectives</h3>
-   <p>By the end of this lesson, students should be able to:</p>
-   <ol>
-    <li>Define and explain ${escapeHTML(topic)}.</li>
-    <li>Identify its important principles and features.</li>
-    <li>Describe examples and applications.</li>
-    <li>Answer questions related to the topic.</li>
-   </ol>
-
-   <h3>Research material</h3>
-   ${snippets}
-
-   <h3>Learning illustrations</h3>
-   ${pictures || "<p>No images selected. Add relevant illustrations when available.</p>"}
-
-   <h3>Teacher's explanation</h3>
-   <p>Study the research material above carefully. Identify important definitions, principles, processes and examples related to ${escapeHTML(topic)}. Write explanations in your own words and connect them to what you have learnt in ${escapeHTML(subject)}.</p>
-
-   ${instructions ? `<h3>Additional learning instructions</h3><p>${escapeHTML(instructions)}</p>` : ""}
-
-   <h3>Class activity</h3>
-   <p>Write a short explanation of ${escapeHTML(topic)}. Include at least two examples and discuss your answers with your teacher or classmates.</p>
-
-   <h3>Practice exercises</h3>
-   <ol>
-    <li>Define ${escapeHTML(topic)}.</li>
-    <li>Explain three important facts about this topic.</li>
-    <li>Give two practical examples.</li>
-    <li>Describe why this topic is important in ${escapeHTML(subject)}.</li>
-    <li>Write a short summary of what you have learnt.</li>
-   </ol>
-
-   <h3>Lesson summary</h3>
-   <p>Review the definitions, explanations, examples and research sources. Make sure you can explain the topic without simply copying the material.</p>
-
-   <h3>Research references</h3>
-   ${researchData.map(item => `<p><a href="${escapeHTML(item.url)}">${escapeHTML(item.title)}</a></p>`).join("")}
-   <p class="small">Draft generated by JHI Online School. This is not an officially verified Malawi syllabus lesson. A qualified subject teacher must review it before publication.</p>
-  </div>
- `;
-
- $("lessonOutput").scrollIntoView({behavior:"smooth"});
-}
-
-function generateQuiz() {
- const topic = $("topicInput").value.trim();
- const subject = $("researchSubject").value;
-
- if(!topic) {
-  alert("Research a topic first.");
-  return;
- }
-
- currentQuiz = [
-  {q:`Which subject are you studying?`,a:[subject,"English","History","Music"],correct:0},
-  {q:`What should you do when studying ${topic}?`,a:["Understand and explain it","Ignore the definitions","Copy without understanding","Avoid practice"],correct:0},
-  {q:`Which is the best way to check your understanding?`,a:["Answer practice questions","Skip all exercises","Avoid revision","Memorise the title only"],correct:0},
-  {q:`Where should you verify the official Malawi syllabus?`,a:["Malawi Institute of Education and MANEB","An unverified social media post","A random website","An advertisement"],correct:0},
-  {q:`What should you do with information found online?`,a:["Check its accuracy and sources","Assume everything is correct","Never check the source","Copy it without reading"],correct:0}
+ const resources = [
+  {
+   name:"YouTube video lessons",
+   description:"Find educational videos",
+   url:"https://www.youtube.com/results?search_query=" + encoded
+  },
+  {
+   name:"FiloKin Edu",
+   description:"Search Malawi study notes and past papers",
+   url:"https://www.google.com/search?q=" +
+    encodeURIComponent("site:filokinedu.com " + topic)
+  },
+  {
+   name:"Padziwe Digital Library",
+   description:"Explore Malawi learning resources",
+   url:"https://www.google.com/search?q=" +
+    encodeURIComponent("Padziwe Digital Library " + topic)
+  },
+  {
+   name:"PreMayeso",
+   description:"Search JCE and MSCE materials",
+   url:"https://www.google.com/search?q=" +
+    encodeURIComponent("PreMayeso " + topic)
+  },
+  {
+   name:"Malawi past papers and books",
+   description:"Find related educational PDFs",
+   url:"https://www.google.com/search?q=" +
+    encodeURIComponent("Malawi MSCE JCE " + topic + " PDF")
+  },
+  {
+   name:"Educational images",
+   description:"Find diagrams and illustrations",
+   url:"https://www.google.com/search?tbm=isch&q=" + encoded
+  },
+  {
+   name:"MIE curriculum resources",
+   description:"Explore official curriculum materials",
+   url:"https://www.google.com/search?q=" +
+    encodeURIComponent("site:mie.edu.mw " + topic)
+  },
+  {
+   name:"MANEB resources",
+   description:"Explore examination information",
+   url:"https://www.google.com/search?q=" +
+    encodeURIComponent("site:maneb.edu.mw " + topic)
+  }
  ];
 
- $("quizOutput").innerHTML = `
-  <div id="quizQuestions">
-   ${currentQuiz.map((item,index) => `
-    <div class="result">
-     <h3>Question ${index+1}</h3>
-     <p>${escapeHTML(item.q)}</p>
-     ${item.a.map((answer,n) => `
-      <label>
-       <input type="radio" name="quiz${index}" value="${n}" style="width:auto">
-       ${escapeHTML(answer)}
-      </label>
-     `).join("")}
-    </div>
-   `).join("")}
-  </div>
-  <button onclick="markQuiz()">Submit answers</button>
-  <div id="quizResult"></div>
- `;
-}
+ resources.forEach(resource => {
+  const link = document.createElement("a");
 
-function markQuiz() {
- let score = 0;
- let answered = 0;
+  link.className = "resource";
+  link.href = resource.url;
+  link.target = "_blank";
+  link.rel = "noopener";
 
- currentQuiz.forEach((item,index) => {
-  const selected = document.querySelector(`input[name="quiz${index}"]:checked`);
-  if(selected) {
-   answered++;
-   if(Number(selected.value) === item.correct) score++;
-  }
+  const title = document.createElement("strong");
+  title.textContent = resource.name;
+
+  const description = document.createElement("div");
+  description.textContent = resource.description;
+  description.style.fontSize = "12px";
+  description.style.color = "#aebed2";
+  description.style.marginTop = "6px";
+
+  link.appendChild(title);
+  link.appendChild(description);
+
+  resourceLinks.appendChild(link);
  });
-
- if(answered !== currentQuiz.length) {
-  alert("Please answer all questions.");
-  return;
- }
-
- quizAttempts++;
- localStorage.setItem("jhiQuizAttempts",quizAttempts);
-
- $("quizResult").innerHTML = `
-  <div class="result">
-   <h3>Assessment result</h3>
-   <strong>${score} / ${currentQuiz.length}</strong>
-   <p>${Math.round(score/currentQuiz.length*100)}% achieved</p>
-   <p>Review your answers and research the topic further.</p>
-  </div>
- `;
-
- updateProgress();
 }
 
-function completeLesson() {
- const topic = $("topicInput").value.trim();
- if(!topic) return;
+// RESET WHEN LEVEL OR FORM CHANGES
 
- if(!completedLessons.includes(topic)) {
-  completedLessons.push(topic);
-  localStorage.setItem("jhiCompleted",JSON.stringify(completedLessons));
- }
+function resetLearning() {
+ currentResearchId++;
 
- updateProgress();
- alert("Lesson recorded as completed on this device.");
+ displaySubjects();
+
+ subjectSection.classList.remove("hidden");
+ topicSection.classList.add("hidden");
+ lessonSection.classList.add("hidden");
 }
 
-function printLesson() {
- const lesson = $("printableLesson");
- if(!lesson) {
-  alert("Build a lesson first.");
-  return;
- }
+levelSelect.addEventListener("change",resetLearning);
+formSelect.addEventListener("change",resetLearning);
 
- const printWindow = window.open("","_blank");
- if(!printWindow) {
-  alert("Allow pop-ups to print or save the lesson as PDF.");
-  return;
- }
+// START THE WEBSITE
 
- printWindow.document.write(`
-  <!DOCTYPE html><html><head><title>JHI Lesson</title>
-  <style>
-   body{font-family:Arial,sans-serif;padding:25px;line-height:1.6;color:#111}
-   img{max-width:100%;height:auto}
-   a{color:#0645ad}
-  </style></head><body>${lesson.innerHTML}</body></html>
- `);
- printWindow.document.close();
- printWindow.focus();
- printWindow.print();
-}
+displaySubjects();
 
-// Add a completion button after lesson creation.
-const originalBuildLesson = buildLesson;
-buildLesson = function() {
- originalBuildLesson();
- const output = $("lessonOutput");
- if(output && $("printableLesson")) {
-  const button = document.createElement("button");
-  button.textContent = "Mark lesson as completed";
-  button.onclick = completeLesson;
-  output.appendChild(button);
- }
-};
-
-function clearResearch() {
- $("topicInput").value = "";
- $("instructions").value = "";
- $("researchStatus").textContent = "";
- $("researchResults").innerHTML = "<p class='muted'>Your research information will appear here.</p>";
- $("imageResults").innerHTML = "<p class='muted'>Relevant illustrations will appear here.</p>";
- $("selectedImages").innerHTML = "<p class='muted'>No images selected yet.</p>";
- $("sourceResults").innerHTML = "<p class='muted'>Research sources will appear here.</p>";
- $("lessonOutput").innerHTML = "";
- $("quizOutput").innerHTML = "";
- researchData = [];
- imageData = [];
- chosenImages = [];
- currentQuiz = [];
-}
-
-function updateProgress() {
- $("completedCount").textContent = completedLessons.length;
- $("quizCount").textContent = quizAttempts;
-
- const percentage = Math.min(completedLessons.length * 10,100);
- $("progressBar").style.width = percentage + "%";
- $("progressText").textContent = percentage + "% progress indicator (based on 10 lessons).";
-
- $("progressHistory").innerHTML = completedLessons.length
-  ? "<h3>Completed lessons</h3>" + completedLessons.map(item =>
-    `<div class="result">${escapeHTML(item)}</div>`
-   ).join("")
-  : "<p class='muted'>No completed lessons recorded yet.</p>";
-}
-
-document.addEventListener("DOMContentLoaded",() => {
- fillSubjects();
- loadProfile();
- updateProgress();
-});
 </script>
+
 </body>
 </html>
